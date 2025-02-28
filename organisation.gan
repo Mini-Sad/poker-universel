@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?><project name="Untitled Gantt Project" company="" webLink="http://" view-date="2025-02-28" view-index="0" gantt-divider-location="300" resource-divider-location="300" version="2.8.10" locale="fr_FR">
     <description/>
     <view zooming-state="default:2" id="gantt-chart">
-        <field id="tpd3" name="Nom" width="167" order="0"/>
-        <field id="tpd4" name="Date de début" width="65" order="1"/>
-        <field id="tpd5" name="Date de fin" width="64" order="2"/>
+        <field id="tpd3" name="Nom" width="158" order="0"/>
+        <field id="tpd4" name="Date de début" width="62" order="1"/>
+        <field id="tpd5" name="Date de fin" width="61" order="2"/>
     </view>
     <view id="resource-table">
         <field id="0" name="Nom" width="210" order="0"/>
@@ -40,81 +40,120 @@
             <task id="2" name="Tâche A.3 - player.h" color="#8cb6ce" meeting="false" start="2025-02-28" duration="1" complete="0" thirdDate="2025-02-28" thirdDate-constraint="0" expand="true"/>
             <task id="3" name="Tâche A.4 - interface.h et card.h" color="#8cb6ce" meeting="false" start="2025-02-28" duration="1" complete="0" thirdDate="2025-02-28" thirdDate-constraint="0" expand="true"/>
         </task>
-        <task id="11" name="Lot B" color="#8cb6ce" meeting="false" start="2025-03-03" duration="14" complete="0" thirdDate="2025-02-28" thirdDate-constraint="0" expand="false">
+        <task id="11" name="Lot B" color="#8cb6ce" meeting="false" start="2025-03-03" duration="14" complete="0" thirdDate="2025-02-28" thirdDate-constraint="0" expand="true">
             <task id="33" name="Tâche B.1 - main.c" color="#8cb6ce" meeting="false" start="2025-03-03" duration="14" complete="0" thirdDate="2025-03-03" thirdDate-constraint="0" expand="true"/>
             <task id="34" name="Tâche B.2 - board.c" color="#8cb6ce" meeting="false" start="2025-03-03" duration="14" complete="0" thirdDate="2025-03-03" thirdDate-constraint="0" expand="true"/>
             <task id="35" name="Tâche B.3 - player.c et card.c" color="#8cb6ce" meeting="false" start="2025-03-03" duration="14" complete="0" thirdDate="2025-03-03" thirdDate-constraint="0" expand="true"/>
             <task id="36" name="Tâche B.4 - interface.c" color="#8cb6ce" meeting="false" start="2025-03-03" duration="14" complete="0" thirdDate="2025-03-03" thirdDate-constraint="0" expand="true"/>
         </task>
-        <task id="14" name="Lot C" color="#8cb6ce" meeting="false" start="2025-03-21" duration="1" complete="0" thirdDate="2025-02-28" thirdDate-constraint="0" expand="false">
+        <task id="14" name="Lot C" color="#8cb6ce" meeting="false" start="2025-03-21" duration="1" complete="0" thirdDate="2025-02-28" thirdDate-constraint="0" expand="true">
             <depend id="15" type="2" difference="0" hardness="Strong"/>
-            <task id="38" name="Tâche C.1 - Initialisation du lot" meeting="false" start="2025-03-21" duration="1" complete="0" expand="true"/>
-            <task id="39" name="Tâche C.2 - Etude théorique de la main de J1" meeting="false" start="2025-03-21" duration="1" complete="0" expand="true"/>
-            <task id="40" name="Tâche C.3 - Etude empirique de la main de J1" meeting="false" start="2025-03-21" duration="1" complete="0" expand="true"/>
-            <task id="41" name="Tâche C.4 - Comparaison théorique/empirique" meeting="false" start="2025-03-21" duration="1" complete="0" expand="true"/>
-            <task id="42" name="Tâche C.5 - Etude théorique de la main de J2, conditionnellement à la main de J1" meeting="false" start="2025-03-21" duration="1" complete="0" expand="true"/>
-            <task id="43" name="Tâche C.6 - Etude empirique de la main de J2, conditionnellement à la main de J1" meeting="false" start="2025-03-21" duration="1" complete="0" expand="true"/>
-            <task id="44" name="Tâche C.7 - Comparaison théorique/empirique" meeting="false" start="2025-03-21" duration="1" complete="0" expand="true"/>
-            <task id="45" name="Tâche C.8 - Etude théorique de la main de J2" meeting="false" start="2025-03-21" duration="1" complete="0" expand="true"/>
-            <task id="46" name="Tâche C.9 - Etude empirique de la main de J2" meeting="false" start="2025-03-21" duration="1" complete="0" expand="true"/>
-            <task id="47" name="Tâche C.10 - Etude empirique alternative de la main de J2" meeting="false" start="2025-03-21" duration="1" complete="0" expand="true"/>
-            <task id="48" name="Tâche C.11 - Comparaison théorique/empirique" meeting="false" start="2025-03-21" duration="1" complete="0" expand="true"/>
-            <task id="49" name="Tâche C.12 - Calculs supplémentaires" meeting="false" start="2025-03-21" duration="1" complete="0" expand="true"/>
+            <task id="38" name="Tâche C.1 - Initialisation du lot" color="#8cb6ce" meeting="false" start="2025-03-21" duration="1" complete="0" thirdDate="2025-03-21" thirdDate-constraint="0" expand="true"/>
+            <task id="39" name="Tâche C.2 - Etude théorique de la main de J1" color="#8cb6ce" meeting="false" start="2025-03-21" duration="1" complete="0" thirdDate="2025-03-21" thirdDate-constraint="0" expand="true"/>
+            <task id="40" name="Tâche C.3 - Etude empirique de la main de J1" color="#8cb6ce" meeting="false" start="2025-03-21" duration="1" complete="0" thirdDate="2025-03-21" thirdDate-constraint="0" expand="true"/>
+            <task id="41" name="Tâche C.4 - Comparaison théorique/empirique" color="#8cb6ce" meeting="false" start="2025-03-21" duration="1" complete="0" thirdDate="2025-03-21" thirdDate-constraint="0" expand="true"/>
+            <task id="42" name="Tâche C.5 - Etude théorique de la main de J2, conditionnellement à la main de J1" color="#8cb6ce" meeting="false" start="2025-03-21" duration="1" complete="0" thirdDate="2025-03-21" thirdDate-constraint="0" expand="true"/>
+            <task id="43" name="Tâche C.6 - Etude empirique de la main de J2, conditionnellement à la main de J1" color="#8cb6ce" meeting="false" start="2025-03-21" duration="1" complete="0" thirdDate="2025-03-21" thirdDate-constraint="0" expand="true"/>
+            <task id="44" name="Tâche C.7 - Comparaison théorique/empirique" color="#8cb6ce" meeting="false" start="2025-03-21" duration="1" complete="0" thirdDate="2025-03-21" thirdDate-constraint="0" expand="true"/>
+            <task id="45" name="Tâche C.8 - Etude théorique de la main de J2" color="#8cb6ce" meeting="false" start="2025-03-21" duration="1" complete="0" thirdDate="2025-03-21" thirdDate-constraint="0" expand="true"/>
+            <task id="46" name="Tâche C.9 - Etude empirique de la main de J2" color="#8cb6ce" meeting="false" start="2025-03-21" duration="1" complete="0" thirdDate="2025-03-21" thirdDate-constraint="0" expand="true"/>
+            <task id="47" name="Tâche C.10 - Etude empirique alternative de la main de J2" color="#8cb6ce" meeting="false" start="2025-03-21" duration="1" complete="0" thirdDate="2025-03-21" thirdDate-constraint="0" expand="true"/>
+            <task id="48" name="Tâche C.11 - Comparaison théorique/empirique" color="#8cb6ce" meeting="false" start="2025-03-21" duration="1" complete="0" thirdDate="2025-03-21" thirdDate-constraint="0" expand="true"/>
+            <task id="49" name="Tâche C.12 - Calculs supplémentaires" color="#8cb6ce" meeting="false" start="2025-03-21" duration="1" complete="0" thirdDate="2025-03-21" thirdDate-constraint="0" expand="true"/>
         </task>
-        <task id="15" name="Lot D" meeting="false" start="2025-03-24" duration="1" complete="0" expand="false">
+        <task id="15" name="Lot D" meeting="false" start="2025-03-24" duration="1" complete="0" expand="true">
             <depend id="16" type="2" difference="0" hardness="Strong"/>
-            <task id="50" name="Tâche D.1 - Développement" meeting="false" start="2025-03-24" duration="1" complete="0" expand="true"/>
-            <task id="51" name="Tâche D.2 - Évaluation, rapport d'évaluation" meeting="false" start="2025-03-24" duration="1" complete="0" expand="true"/>
+            <task id="50" name="Tâche D.1 - Développement" color="#8cb6ce" meeting="false" start="2025-03-24" duration="1" complete="0" thirdDate="2025-03-24" thirdDate-constraint="0" expand="true"/>
+            <task id="51" name="Tâche D.2 - Évaluation, rapport d'évaluation" color="#8cb6ce" meeting="false" start="2025-03-24" duration="1" complete="0" thirdDate="2025-03-24" thirdDate-constraint="0" expand="true"/>
         </task>
-        <task id="16" name="Lot E" meeting="false" start="2025-03-25" duration="1" complete="0" expand="false">
+        <task id="16" name="Lot E" meeting="false" start="2025-03-25" duration="1" complete="0" expand="true">
             <depend id="17" type="2" difference="0" hardness="Strong"/>
-            <task id="52" name="Tâche E.1 - Réorganisation et tests" meeting="false" start="2025-03-25" duration="1" complete="0" expand="true"/>
-            <task id="53" name="Tâche E.2 - Couleurs et constantes" meeting="false" start="2025-03-25" duration="1" complete="0" expand="true"/>
-            <task id="54" name="Tâche E.3 - Mises" meeting="false" start="2025-03-25" duration="1" complete="0" expand="true"/>
-            <task id="55" name="Tâche E.4 - Cartes spéciales" meeting="false" start="2025-03-25" duration="1" complete="0" expand="true"/>
+            <task id="52" name="Tâche E.1 - Réorganisation et tests" color="#8cb6ce" meeting="false" start="2025-03-25" duration="1" complete="0" thirdDate="2025-03-25" thirdDate-constraint="0" expand="true"/>
+            <task id="53" name="Tâche E.2 - Couleurs et constantes" color="#8cb6ce" meeting="false" start="2025-03-25" duration="1" complete="0" thirdDate="2025-03-25" thirdDate-constraint="0" expand="true"/>
+            <task id="54" name="Tâche E.3 - Mises" color="#8cb6ce" meeting="false" start="2025-03-25" duration="1" complete="0" thirdDate="2025-03-25" thirdDate-constraint="0" expand="true"/>
+            <task id="55" name="Tâche E.4 - Cartes spéciales" color="#8cb6ce" meeting="false" start="2025-03-25" duration="1" complete="0" thirdDate="2025-03-25" thirdDate-constraint="0" expand="true"/>
         </task>
-        <task id="17" name="Lot F" meeting="false" start="2025-03-26" duration="1" complete="0" expand="false">
+        <task id="17" name="Lot F" meeting="false" start="2025-03-26" duration="1" complete="0" expand="true">
             <depend id="18" type="2" difference="0" hardness="Strong"/>
-            <task id="56" name="Tâche F.1 - Initialisation du lot" meeting="false" start="2025-03-26" duration="1" complete="0" expand="true"/>
-            <task id="57" name="Tâche F.2 - Etude théorique des gains en première manche, stratégies pures" meeting="false" start="2025-03-26" duration="1" complete="0" expand="true"/>
-            <task id="58" name="Tâche F.3 - Etude empirique des gains en première manche, stratégies pures" meeting="false" start="2025-03-26" duration="1" complete="0" expand="true"/>
-            <task id="59" name="Tâche F.4 - Comparaison théorique/empirique" meeting="false" start="2025-03-26" duration="1" complete="0" expand="true"/>
-            <task id="60" name="Tâche F.5 - Etude théorique des gains en première manche, stratégies mixtes" meeting="false" start="2025-03-26" duration="1" complete="0" expand="true"/>
-            <task id="61" name="Tâche F.6 - Etude théorique des stratégies mixtes en première manche" meeting="false" start="2025-03-26" duration="1" complete="0" expand="true"/>
-            <task id="62" name="Tâche F.7 - Etude empirique des gains en première manche, stratégies mixtes" meeting="false" start="2025-03-26" duration="1" complete="0" expand="true"/>
-            <task id="63" name="Tâche F.8 - Etude empirique des stratégies mixtes" meeting="false" start="2025-03-26" duration="1" complete="0" expand="true"/>
+            <task id="56" name="Tâche F.1 - Initialisation du lot" color="#8cb6ce" meeting="false" start="2025-03-26" duration="1" complete="0" thirdDate="2025-03-26" thirdDate-constraint="0" expand="true"/>
+            <task id="57" name="Tâche F.2 - Etude théorique des gains en première manche, stratégies pures" color="#8cb6ce" meeting="false" start="2025-03-26" duration="1" complete="0" thirdDate="2025-03-26" thirdDate-constraint="0" expand="true"/>
+            <task id="58" name="Tâche F.3 - Etude empirique des gains en première manche, stratégies pures" color="#8cb6ce" meeting="false" start="2025-03-26" duration="1" complete="0" thirdDate="2025-03-26" thirdDate-constraint="0" expand="true"/>
+            <task id="59" name="Tâche F.4 - Comparaison théorique/empirique" color="#8cb6ce" meeting="false" start="2025-03-26" duration="1" complete="0" thirdDate="2025-03-26" thirdDate-constraint="0" expand="true"/>
+            <task id="60" name="Tâche F.5 - Etude théorique des gains en première manche, stratégies mixtes" color="#8cb6ce" meeting="false" start="2025-03-26" duration="1" complete="0" thirdDate="2025-03-26" thirdDate-constraint="0" expand="true"/>
+            <task id="61" name="Tâche F.6 - Etude théorique des stratégies mixtes en première manche" color="#8cb6ce" meeting="false" start="2025-03-26" duration="1" complete="0" thirdDate="2025-03-26" thirdDate-constraint="0" expand="true"/>
+            <task id="62" name="Tâche F.7 - Etude empirique des gains en première manche, stratégies mixtes" color="#8cb6ce" meeting="false" start="2025-03-26" duration="1" complete="0" thirdDate="2025-03-26" thirdDate-constraint="0" expand="true"/>
+            <task id="63" name="Tâche F.8 - Etude empirique des stratégies mixtes" color="#8cb6ce" meeting="false" start="2025-03-26" duration="1" complete="0" thirdDate="2025-03-26" thirdDate-constraint="0" expand="true"/>
         </task>
-        <task id="18" name="Lot G" meeting="false" start="2025-03-27" duration="1" complete="0" expand="false">
+        <task id="18" name="Lot G" meeting="false" start="2025-03-27" duration="1" complete="0" expand="true">
             <depend id="19" type="2" difference="0" hardness="Strong"/>
-            <task id="64" name="Tâche G.1 - Reproduction" meeting="false" start="2025-03-27" duration="1" complete="0" expand="true"/>
-            <task id="65" name="Tâche G.2 - Rapport de Reproductibilité" meeting="false" start="2025-03-27" duration="1" complete="0" expand="true"/>
+            <task id="64" name="Tâche G.1 - Reproduction" color="#8cb6ce" meeting="false" start="2025-03-27" duration="1" complete="0" thirdDate="2025-03-27" thirdDate-constraint="0" expand="true"/>
+            <task id="65" name="Tâche G.2 - Rapport de Reproductibilité" color="#8cb6ce" meeting="false" start="2025-03-27" duration="1" complete="0" thirdDate="2025-03-27" thirdDate-constraint="0" expand="true"/>
         </task>
-        <task id="19" name="Lot H" color="#8cb6ce" meeting="false" start="2025-03-28" duration="1" complete="0" thirdDate="2025-02-28" thirdDate-constraint="0" expand="false">
+        <task id="19" name="Lot H" color="#8cb6ce" meeting="false" start="2025-03-28" duration="1" complete="0" thirdDate="2025-02-28" thirdDate-constraint="0" expand="true">
             <depend id="20" type="2" difference="0" hardness="Strong"/>
-            <task id="67" name="Tâche H.1 - Libre" meeting="false" start="2025-03-28" duration="1" complete="0" expand="true"/>
-            <task id="69" name="Tâche H.2 - Libre" meeting="false" start="2025-03-28" duration="1" complete="0" expand="true"/>
-            <task id="70" name="Tâche H.3 - Libre" meeting="false" start="2025-03-28" duration="1" complete="0" expand="true"/>
-            <task id="71" name="Tâche H.4 - Libre" meeting="false" start="2025-03-28" duration="1" complete="0" expand="true"/>
+            <task id="67" name="Tâche H.1 - Libre" color="#8cb6ce" meeting="false" start="2025-03-28" duration="1" complete="0" thirdDate="2025-03-28" thirdDate-constraint="0" expand="true"/>
+            <task id="69" name="Tâche H.2 - Libre" color="#8cb6ce" meeting="false" start="2025-03-28" duration="1" complete="0" thirdDate="2025-03-28" thirdDate-constraint="0" expand="true"/>
+            <task id="70" name="Tâche H.3 - Libre" color="#8cb6ce" meeting="false" start="2025-03-28" duration="1" complete="0" thirdDate="2025-03-28" thirdDate-constraint="0" expand="true"/>
+            <task id="71" name="Tâche H.4 - Libre" color="#8cb6ce" meeting="false" start="2025-03-28" duration="1" complete="0" thirdDate="2025-03-28" thirdDate-constraint="0" expand="true"/>
         </task>
-        <task id="20" name="Lot I" meeting="false" start="2025-03-31" duration="1" complete="0" expand="false">
-            <task id="72" name="Tâche I.1 - Libre" meeting="false" start="2025-03-31" duration="1" complete="0" expand="true"/>
-            <task id="68" name="Tâche I.2 - Libre" meeting="false" start="2025-03-31" duration="1" complete="0" expand="true"/>
+        <task id="20" name="Lot I" meeting="false" start="2025-03-31" duration="1" complete="0" expand="true">
+            <task id="72" name="Tâche I.1 - Libre" color="#8cb6ce" meeting="false" start="2025-03-31" duration="1" complete="0" thirdDate="2025-03-31" thirdDate-constraint="0" expand="true"/>
+            <task id="68" name="Tâche I.2 - Libre" color="#8cb6ce" meeting="false" start="2025-03-31" duration="1" complete="0" thirdDate="2025-03-31" thirdDate-constraint="0" expand="true"/>
             <task id="73" name="Tâche I.3 - Libre" color="#8cb6ce" meeting="false" start="2025-03-31" duration="1" complete="0" thirdDate="2025-02-28" thirdDate-constraint="0" expand="true"/>
-            <task id="75" name="Tâche I.4 - Libre" meeting="false" start="2025-03-31" duration="1" complete="0" expand="true"/>
+            <task id="75" name="Tâche I.4 - Libre" color="#8cb6ce" meeting="false" start="2025-03-31" duration="1" complete="0" thirdDate="2025-03-31" thirdDate-constraint="0" expand="true"/>
         </task>
     </tasks>
     <resources>
         <resource id="4" name="Ronan" function="Default:0" contacts="" phone=""/>
-        <resource id="5" name="Saad" function="Default:0" contacts="" phone=""/>
         <resource id="6" name="Vithuson" function="Default:0" contacts="" phone=""/>
+        <resource id="5" name="Saad" function="Default:0" contacts="" phone=""/>
         <resource id="7" name="Mounib" function="Default:0" contacts="" phone=""/>
     </resources>
     <allocations>
         <allocation task-id="6" resource-id="4" function="Default:0" responsible="true" load="100.0"/>
         <allocation task-id="33" resource-id="4" function="Default:0" responsible="true" load="100.0"/>
-        <allocation task-id="2" resource-id="5" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="38" resource-id="4" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="39" resource-id="4" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="40" resource-id="4" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="72" resource-id="4" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="67" resource-id="4" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="56" resource-id="4" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="57" resource-id="4" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="52" resource-id="4" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="50" resource-id="4" function="Default:0" responsible="true" load="100.0"/>
         <allocation task-id="7" resource-id="6" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="34" resource-id="6" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="41" resource-id="6" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="42" resource-id="6" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="43" resource-id="6" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="68" resource-id="6" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="69" resource-id="6" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="58" resource-id="6" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="59" resource-id="6" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="53" resource-id="6" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="51" resource-id="6" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="2" resource-id="5" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="35" resource-id="5" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="44" resource-id="5" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="45" resource-id="5" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="46" resource-id="5" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="73" resource-id="5" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="70" resource-id="5" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="60" resource-id="5" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="61" resource-id="5" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="54" resource-id="5" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="64" resource-id="5" function="Default:0" responsible="true" load="100.0"/>
         <allocation task-id="3" resource-id="7" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="36" resource-id="7" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="47" resource-id="7" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="48" resource-id="7" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="49" resource-id="7" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="75" resource-id="7" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="71" resource-id="7" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="62" resource-id="7" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="63" resource-id="7" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="55" resource-id="7" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="65" resource-id="7" function="Default:0" responsible="true" load="100.0"/>
     </allocations>
     <vacations/>
     <previous/>

@@ -1,3 +1,5 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c99
-LFLAGS = 
+LFLAGS = -Wall -Wextra -std=c99
+
+
