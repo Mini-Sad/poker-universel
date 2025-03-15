@@ -57,6 +57,13 @@ int get_size_of_hand(player joueuse);
 card get_card_in_hand(player joueuse, int card_index);
 
 /**
+ * @brief Plays a card from the player's hand (add to played cards)
+ * @param joueuse The player.
+ * @param carte The card to be played.
+ */
+void play_card(player joueuse, card carte);
+
+/**
  * @brief Removes a specific card from the player's hand.
  * @param joueuse The player.
  * @param carte The card to be removed.
