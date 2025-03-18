@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include "etude-empirique-de-la-main-de-J1.h"
 
 void swap(int* a, int* b) {
 	int tmp = *a;
@@ -66,7 +67,7 @@ double P_approx_1_main(int i, int j, int n) {
 		}
 	}
 
-	proportion /= (double)n;
+	proportion /= n; // normalisation
 	return proportion;
 }
 
@@ -92,7 +93,7 @@ double* P_approx_1(int n) {
 	}
 
 	for (int i = 0; i < 6; i++) {
-		proportion[i] /= n;
+		proportion[i] /= n; // normalisation
 	}
 
 	return proportion;
@@ -106,10 +107,10 @@ int main() {
 	int* main1 = main_J1();
 	print_intlist(main1, 2);
 
-	double proportion = P_approx_1_main(1, 2, 100000);
+	double proportion = P_approx_1_main(1, 2, 1000000);
 	printf("%f\n", proportion);
 
-	double* proportions = P_approx_1(100000);
+	double* proportions = P_approx_1(1000000);
 	print_floatlist(proportions, 6);
 	return 0;
 }
