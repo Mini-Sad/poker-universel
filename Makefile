@@ -19,7 +19,7 @@ $(OBJDIR)/player.o: $(INCDIR)/card.h
 $(OBJDIR)/interface.o: $(INCDIR)/board.h $(INCDIR)/player.h $(INCDIR)/card.h
 
 $(OBJDIR)/main.o: $(SRCDIR)/main.c $(INCDIR)/board.h $(INCDIR)/player.h $(INCDIR)/card.h $(INCDIR)/interface.h
-	%(CC) -o $@ -c $<
+	$(CC) -o $@ -c $<
 
 $(BINDIR)/poker-universel: $(OBJDIR)/main.o $(OBJDIR)/board.o $(OBJDIR)/player.o $(OBJDIR)/interface.o $(OBJDIR)/card.o 
 	$(CC) -o $@ $^
