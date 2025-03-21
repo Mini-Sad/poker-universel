@@ -13,7 +13,7 @@
 
 void mix_cards(card *deck);
 
-void swap(int *a, int *b);
+void swap(card *a, card *b);
 
 
 int main() {
@@ -120,7 +120,7 @@ int main() {
 				}
 			}
 
-			if (points[NB_TEAM] = points[team_index]) best_team = -1;
+			if (points[NB_TEAM] == points[team_index]) best_team = -1;
 			else if (points[NB_TEAM] < points[team_index]) {
 				best_team = team_index;
 				points[NB_TEAM] = points[team_index];
@@ -192,8 +192,8 @@ void mix_cards(card *deck) {
 	}
 }
 
-void swap(int *a, int *b) {
-	int tmp = *a;
+void swap(card *a, card *b) {
+	card tmp = *a;
 	*a = *b;
 	*b = tmp;
 }
