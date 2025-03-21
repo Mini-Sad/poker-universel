@@ -5,7 +5,8 @@
  * \typedef card
  * Abstract type representing a card. A card stores an id and a value.
  */
-typedef void* card;
+typedef struct card* card;
+
 
 /**
  * \brief Allocate memory for a new card

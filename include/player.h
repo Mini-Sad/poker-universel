@@ -6,7 +6,7 @@
 /**
  * @brief Abstract type representing a player.
  */
-typedef void* player;
+typedef struct player* player;
 
 /**
  * @brief Creates a new player.
