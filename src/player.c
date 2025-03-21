@@ -14,7 +14,7 @@ struct player {
 
 static int suivant=0; 
 player* liste_joueurs=NULL; //Liste de joueurs
-int nombre=0;
+static int nombre=0;
 
 
 player create_player(void){
