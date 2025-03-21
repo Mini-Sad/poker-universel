@@ -2,10 +2,9 @@
 #define __BOARD__H__
 #include "player.h"
 #include "card.h"
-#include "interface.h"
 
 
-typedef void* board;
+typedef struct board_t* board;
 
 
 //@brief creates an empty board
@@ -67,7 +66,7 @@ int get_score_of_team(board plateau,int team_id);
 //@brief changes the score of the team with the ID team_id with deux
 //@param board,int
 //@return nothing
-void set_score_of_team(board plateau,int team_id,int deux);
+void set_score_of_team(board plateau,int team_id,int n);
 
 
 
