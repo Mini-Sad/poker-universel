@@ -38,7 +38,12 @@ board create_board() {
         perror("Failed to allocate memory for board");
         exit(EXIT_FAILURE);
     }
+
+    new_board->teams = NULL;
+    new_board->out_of_game_cards = NULL;
     new_board->team_count = 0;  // Initialize with no teams
+    new_board->out_of_game_count = 0; // Initialize with no set-aside cards
+
     return (board)new_board;    // Return as abstract type to match the header definition of board as void*
 }
 
@@ -51,24 +56,38 @@ void free_board(board plateau) {
         for (int j = 0; j < brd->teams[i].player_count; j++) {
             free_player(brd->teams[i].players[j]);
         }
+        free(brd->teams[i].players); // Free players array
     }
-
+    free(brd->teams); // Free teams array
+    free(brd->out_of_game_cards); // Free out-of-game cards
     free(brd);
 }
 
-// Add a new team to the board
+
 void add_team(board plateau) {
-    struct board_t* brd = plateau;
+    struct board_t* brd = (struct board_t*)plateau;
+
+    // Expand the teams array by 1
+    brd->teams = realloc(brd->teams, sizeof(struct team_t) * (brd->team_count + 1));
+    if (!brd->teams) {
+        perror("Failed to allocate memory for a new team");
+        exit(EXIT_FAILURE);
+    }
 
     // Initialize the new team
-    brd->teams[brd->team_count].player_count = 0;  // No players initially
-    brd->teams[brd->team_count].score = 0;         // Initial score is 0
+    struct team_t* new_team = &brd->teams[brd->team_count];
+    new_team->players = NULL;       // No players initially
+    new_team->player_count = 0;     // Initialize player count
+    new_team->score = 0;            // Initialize score
+
     brd->team_count++;
 }
 
+
 // Get the current number of teams on the board
 int get_number_of_teams(board plateau) {
-    return (plateau)->team_count;
+    struct board_t* brd = (struct board_t*)plateau;
+    return brd->team_count;
 }
 
 // Add a player to a specific team by ID
@@ -81,6 +100,13 @@ void add_player_to_team(board plateau, int team_id, player joueuse) {
     }
 
     struct team_t* team = &brd->teams[team_id];
+
+    // Expand the players array by 1
+    team->players = realloc(team->players, sizeof(player) * (team->player_count + 1));
+    if (!team->players) {
+        perror("Failed to allocate memory for a new player");
+        exit(EXIT_FAILURE);
+    }
 
     team->players[team->player_count] = joueuse; 
     team->player_count++; 
@@ -145,6 +171,13 @@ void set_score_of_team(board plateau, int team_id, int n) {
 void add_out_of_game_card(board plateau, card carte) {
     struct board_t* brd = plateau;
 
+    // Expand the out-of-game cards array by 1
+    brd->out_of_game_cards = realloc(brd->out_of_game_cards, sizeof(card) * (brd->out_of_game_count + 1));
+    if (!brd->out_of_game_cards) {
+        perror("Failed to allocate memory for out-of-game cards");
+        exit(EXIT_FAILURE);
+    }
+
     brd->out_of_game_cards[brd->out_of_game_count] = carte;
     brd->out_of_game_count++;
 }
@@ -179,6 +212,8 @@ void remove_out_of_game_card(board plateau, card carte) {
             }
 
             brd->out_of_game_count--;
+            // Resize the array to free unused memory
+            brd->out_of_game_cards = realloc(brd->out_of_game_cards, sizeof(card) * brd->out_of_game_count);
             return;
         }
     }
