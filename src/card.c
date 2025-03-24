@@ -39,9 +39,9 @@ void free_card(card gamecard){
             }
         nombre--;
         if (nombre>0){
-            tableau2=realloc(tableau,(nombre)*sizeof(card));//Réallouer de la mémoire
-            if(liste_joueurs2!=NULL){
-                card* tableau=tableau2;//nouvelle liste
+            card* tableau2=realloc(tableau,(nombre)*sizeof(card));//Réallouer de la mémoire
+            if(tableau2!=NULL){
+                tableau=tableau2;//nouvelle liste
          } 
             }
         else{
