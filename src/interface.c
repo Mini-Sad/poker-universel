@@ -51,7 +51,9 @@ int ask_gamble(player joueuse) {
     int gamble_amount;
 
     printf("Player %d, how much do you want to gamble? ", get_player_id(joueuse));
-    scanf("%d", &gamble_amount);
+    scanf("%d", &gamble_amount); // not safe
+    // 0 is the default value, it should not be allowed
+    // aswell as non integer amount 
 
     return gamble_amount;
 }
@@ -62,7 +64,8 @@ int ask_number_of_played_cards(player joueuse) {
     int num_cards;
 
     printf("Player %d, how many cards do you want to play? ", get_player_id(joueuse));
-    scanf("%d", &num_cards);
+    // Should show how many cards left the player has 
+    scanf("%d", &num_cards); // not safe
 
     return num_cards;
 }
@@ -73,7 +76,8 @@ card ask_card(player joueuse) {
     int card_index;
 
     printf("Player %d, choose a card to play\n", get_player_id(joueuse));
-    scanf("%d", &card_index);
+    // Should show the cards of the player
+    scanf("%d", &card_index); // not safe
 
     return get_card_in_hand(joueuse, card_index);
 }

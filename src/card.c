@@ -1,6 +1,5 @@
 #include <stdlib.h>
 #include <stdio.h>
-#include "../include/player.h"
 #include "../include/card.h"
 
 struct card{
@@ -9,8 +8,8 @@ struct card{
 };
 
 static int suivant=0;
-card* tableau=NULL;
-int nombre=0;
+static card* tableau=NULL;
+static int nombre=0;
 
 card create_card(){
     card nouveau=malloc(sizeof(struct card)); //Allocation de la mémoire pour créer une nouvelle carte

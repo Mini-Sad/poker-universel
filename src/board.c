@@ -53,9 +53,6 @@ void free_board(board plateau) {
 
     // Free all players in each team
     for (int i = 0; i < brd->team_count; i++) {
-        for (int j = 0; j < brd->teams[i].player_count; j++) {
-            free_player(brd->teams[i].players[j]);
-        }
         free(brd->teams[i].players); // Free players array
     }
     free(brd->teams); // Free teams array

@@ -33,12 +33,13 @@ int main() {
 	// Initialisation des équipes
 
 	for (int i = 0; i < NB_TEAM; i++) add_team(gameboard);
-	display_message("Teams created\n");
+	display_message("Teams created");
+
 	for (int i = 0; i < (NB_PLAYER_IN_TEAM*NB_TEAM); i++) {
 		joueuse = create_player();
 		add_player_to_team(gameboard, i%2, joueuse); // les joueuses avec i pair sont ensemble
 	}
-	display_message("Players added\n");
+	display_message("Players added");
 
 	// Initialisation des cartes
 
@@ -46,7 +47,7 @@ int main() {
 		deck[i] = create_card();
 		set_value(deck[i],(i%5)+1); // la valeur (i%5)+1 boucle de 1 à 5, 4 fois
 	}
-	display_message("Cards created\n");
+	display_message("Cards created");
 
 	// Distribution des cartes
 
@@ -55,7 +56,7 @@ int main() {
 		joueuse = get_player(gameboard, (i/2)%2, i%2); // comptage binaire jusqu'à 4 pour distribuer les cartes
 		add_card_to_hand(joueuse, deck[i]);
 	}
-	display_message("Cards distiributed\n");
+	display_message("Cards distiributed");
 
 
 	// Boucle de jeu
@@ -64,6 +65,7 @@ int main() {
 		
 		// Premier pari des player
 
+		display_message("Paris: Victoire:1, Défaite:-1");
 		for (int i = 0; i < (NB_PLAYER_IN_TEAM*NB_TEAM); i++) {
 			joueuse = get_player(gameboard, (i/2)%2, i%2); // comptage binaire jusqu'à 4 pour itérer sur les player
 			bet = ask_gamble(joueuse);
@@ -77,7 +79,7 @@ int main() {
 			bet = get_slate(joueuse);
 
 			switch (bet) {
-			case 0:
+			case -1:
 				display_message("Joueuse a parié \"Défaite\".");
 				break;
 			case 1:
