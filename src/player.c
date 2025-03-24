@@ -37,7 +37,27 @@ void free_player(player joueuse){
     }
     free(joueuse->main); //Libération du tableau des cartes en main
     free(joueuse->jouees);//Libération du tableau des cartes jouées
+    for (int i=0;i < nombre;i++){ //Recherche du joueur
+        if (liste_joueurs[i]==joueuse){
+            free(liste_joueurs[i]);//suppression du joueur
+            for (int j=i;j<nombre-1;j++){
+                liste_joueurs[j]=liste_joueurs[j+1];//Décaler les élements de 1 place dans la liste
+            }
+        nombre--;
+        if (nombre>0){
+            player* liste_joueurs2=realloc(liste_joueurs,(nombre)*sizeof(player*)); //Reallouer de la mémoire pour le joueurs
+            if(liste_joueurs2!=NULL){
+                liste_joueurs=liste_joueurs2;//nouvelle liste
+         } 
+            }
+        else{
+            free(liste_joueurs);
+            liste_joueurs=NULL;
+        }
+        }
+    }
     free(joueuse);//Libération de la structure
+    
 }
 
 int get_player_id(player joueuse){
