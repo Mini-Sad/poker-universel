@@ -67,19 +67,16 @@ int ask_number_of_played_cards(player joueuse) {
     int hand_size = get_size_of_hand(joueuse);
 
     printf("\n🃏 Player %d, you have %d cards. How many do you want to play? \n", get_player_id(joueuse), hand_size);
-
+    if (hand_size == 1){
+        printf("\n💸 Player %d, You can only play one card \n ", get_player_id(joueuse));
+        num_cards = 1;
+        return num_cards;
+    }
     while (scanf("%d", &num_cards) != 1 || (num_cards != 1 && num_cards != 2) || num_cards > hand_size) {
         printf("Invalid input. Enter either 1 or 2 cards, within your hand size: ");
         while (getchar() != '\n');  // Clear input buffer
     }
-
-    // Display the cards the player chose to play
-    printf("\n🎴 You chose to play these cards:\n");
-    for (int i = 0; i < num_cards; i++) {
-        card chosen_card = get_card_in_hand(joueuse, i);
-        printf("   ➤ Card ID: %d, Value: %d\n", get_card_id(chosen_card), get_value(chosen_card));
-    }
-
+    
     return num_cards;
 }
 
@@ -89,15 +86,18 @@ card ask_card(player joueuse) {
     int hand_size = get_size_of_hand(joueuse);
 
     printf("\n🎴 Player %d, choose a card to play:\n", get_player_id(joueuse));
-
+    
     for (int i = 0; i < hand_size; i++) {
         card c = get_card_in_hand(joueuse, i);
         printf("   [%d] Card ID: %d, Value: %d\n", i, get_card_id(c), get_value(c));
     }
-
-    while (scanf("%d", &card_index) != 1 || card_index < 0 || card_index >= hand_size) {
-        printf("Invalid choice. Choose a card index between 0 and %d: ", hand_size - 1);
-        while (getchar() != '\n');  // Clear input buffer
+    if (hand_size == 1){
+        card_index = 0;
+    } else {
+        while (scanf("%d", &card_index) != 1 || card_index < 0 || card_index >= hand_size) {
+            printf("Invalid choice. Choose a card index between 0 and %d: ", hand_size - 1);
+            while (getchar() != '\n');  // Clear input buffer
+        }
     }
 
     card chosen_card = get_card_in_hand(joueuse, card_index);
