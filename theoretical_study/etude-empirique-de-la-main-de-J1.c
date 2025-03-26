@@ -9,20 +9,6 @@ void swap(int* a, int* b) {
 	*b = tmp;
 }
 
-void print_intlist(int* list, int size) {
-	for (int i = 0; i < size; i++) {
-		printf("[%d] -> ", list[i]);
-	}
-	printf("[]\n");
-}
-
-void print_floatlist(double* list, int size) {
-	for (int i = 0; i < size; i++) {
-		printf("[%f] -> ", list[i]);
-	}
-	printf("[]\n");
-}
-
 
 
 /**
@@ -99,18 +85,32 @@ double* P_approx_1(int n) {
 	return proportion;
 }
 
+// void print_intlist(int* list, int size) {
+// 	for (int i = 0; i < size; i++) {
+// 		printf("[%d] -> ", list[i]);
+// 	}
+// 	printf("[]\n");
+// }
 
-// tests des fonctions 
-int main() {
-	srand(time(NULL));
+// void print_floatlist(double* list, int size) {
+// 	for (int i = 0; i < size; i++) {
+// 		printf("[%f] -> ", list[i]);
+// 	}
+// 	printf("[]\n");
+// }
 
-	int* main1 = main_J1();
-	print_intlist(main1, 2);
 
-	double proportion = P_approx_1_main(1, 2, 1000000);
-	printf("%f\n", proportion);
+// // tests des fonctions 
+// int main() {
+// 	srand(time(NULL));
 
-	double* proportions = P_approx_1(1000000);
-	print_floatlist(proportions, 6);
-	return 0;
-}
+// 	int* main1 = main_J1();
+// 	print_intlist(main1, 2);
+
+// 	double proportion = P_approx_1_main(1, 2, 1000000);
+// 	printf("%f\n", proportion);
+
+// 	double* proportions = P_approx_1(1000000);
+// 	print_floatlist(proportions, 6);
+// 	return 0;
+// }
