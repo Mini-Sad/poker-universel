@@ -13,8 +13,8 @@ struct player {
 };
 
 static int suivant=0; 
-player* liste_joueurs=NULL; //Liste de joueurs
-int nombre=0;
+static player* liste_joueurs=NULL; //Liste de joueurs
+static int nombre=0;
 
 
 player create_player(void){
@@ -109,7 +109,6 @@ void remove_card_from_hand(player joueuse,card carte){
     }
     for (int i=0;i<joueuse->carte_main;i++){
         if (get_card_in_hand(joueuse,i)==carte ){
-            free(joueuse->main[i]);//supprimer la carte
             for (int j=i;j<joueuse->carte_main;j++){
                 joueuse->main[j]=joueuse->main[j+1];//Décaler d'une place les cartes à partir de la position de la carte supprimée
             }
@@ -157,7 +156,6 @@ void remove_played_card(player joueuse,card carte){
     }
     for (int i=0;i<joueuse->carte_jouees;i++){ 
         if (get_played_card(joueuse,i)==carte){ 
-            free(joueuse->jouees[i]);//supprimer la carte
             for (int j=i;j<joueuse->carte_jouees;j++){
                 joueuse->jouees[j]=joueuse->jouees[j+1];//Décaler d'une place les cartes à partir de la position de la carte supprimée
             }
