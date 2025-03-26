@@ -2,7 +2,6 @@
 #define __BOARD__H__
 #include "player.h"
 #include "card.h"
-#include "interface.h"
 
 
 typedef void* board;
