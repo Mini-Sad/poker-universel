@@ -61,6 +61,9 @@ int ask_gamble(player joueuse) {
     return gamble_amount;
 }
 
+/**
+ * Ne marche pas comme voulu
+ */
 // Ask a player how many cards they want to play (1 or 2 cards allowed)
 int ask_number_of_played_cards(player joueuse) {
     int num_cards;
@@ -76,7 +79,19 @@ int ask_number_of_played_cards(player joueuse) {
         printf("Invalid input. Enter either 1 or 2 cards, within your hand size: ");
         while (getchar() != '\n');  // Clear input buffer
     }
-    
+
+    // Display the cards the player chose to play
+
+    /**
+     * this doesn't show all the cards
+     * player doesn't know what are their cards before choosing how many to play
+     */
+    printf("\n🎴 You chose to play these cards:\n");
+    for (int i = 0; i < num_cards; i++) {
+        card chosen_card = get_card_in_hand(joueuse, i);
+        printf("   ➤ Card ID: %d, Value: %d\n", get_card_id(chosen_card), get_value(chosen_card));
+    }
+
     return num_cards;
 }
 

@@ -103,18 +103,21 @@ card get_card_in_hand(player joueuse, int card_index){
     return joueuse->main[card_index]; //retourne la carte de la main dont l'index est card_index.
 }
 
+/**
+ * Ne marche pas comme voulu
+ */
 void remove_card_from_hand(player joueuse,card carte){
     if (joueuse == NULL){
         return;
     }
     for (int i=0;i<joueuse->carte_main;i++){
-        if (get_card_in_hand(joueuse,i)==carte ){
+        if (get_card_in_hand(joueuse,i)==carte ){ // Devrait comparer les id des cartes
             for (int j=i;j<joueuse->carte_main;j++){
                 joueuse->main[j]=joueuse->main[j+1];//Décaler d'une place les cartes à partir de la position de la carte supprimée
             }
             }
         joueuse->main=realloc(joueuse->main,(joueuse->carte_main )*sizeof(card));
-        joueuse->carte_main--;
+        joueuse->carte_main--; // carte_main est décrémentée dans la boucle et est la conditino d'arret de la boucle, résultat indésirable
     } 
     }
 
