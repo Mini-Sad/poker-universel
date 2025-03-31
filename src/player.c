@@ -159,11 +159,12 @@ void remove_played_card(player joueuse,card carte){
     }
     for (int i=0;i<joueuse->carte_jouees;i++){ 
         if (get_played_card(joueuse,i)==carte){ 
-            for (int j=i;j<joueuse->carte_jouees;j++){
+            for (int j=i;j<joueuse->carte_jouees-1;j++){
                 joueuse->jouees[j]=joueuse->jouees[j+1];//Décaler d'une place les cartes à partir de la position de la carte supprimée
             }
-        joueuse->jouees=realloc(joueuse->jouees,(joueuse->carte_jouees - 1)*sizeof(card));//Réallouer de la mémoire 
         joueuse->carte_jouees--;
+        joueuse->jouees=realloc(joueuse->jouees,(joueuse->carte_jouees - 1)*sizeof(card));//Réallouer de la mémoire 
+        return;
         }
     }
 }
