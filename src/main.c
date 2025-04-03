@@ -24,10 +24,10 @@ int main() {
 	board gameboard = create_board();
 	card *deck = malloc(NB_CARD * sizeof(card));
 	player *players = malloc(NB_TEAM * NB_PLAYER_IN_TEAM * sizeof(player));
+	int *points = malloc((NB_TEAM+1) * sizeof(int)); // points stores the maximum points at index NB_TEAM
 
 	card current_card; // to handle a card
 	player current_player; // to handle a player
-	int *points = calloc(NB_TEAM+1, sizeof(int)); // points stores the maximum points at index NB_TEAM
 	int bet, nb_cards, best_team, score;
 
 
@@ -53,7 +53,6 @@ int main() {
 	display_message("Cards created");
 
 	// Distribution des cartes
-	#include <stdio.h>
 
 	mix_cards(deck, 3); // nombre de mélange modifiable, ici 3
 	for (int card_index = 0; card_index < NB_CARD; card_index++) {
@@ -68,11 +67,18 @@ int main() {
 
 	for (int round = 0; round < NB_ROUND; round++) {
 
+		// Initialisation des points des équipes
+
+		for (int team_index = 0; team_index < NB_TEAM; team_index++) {
+			points[team_index] = 0;
+		}
+		points[NB_TEAM] = -1;
+
 		// Premier pari des player
 
 		display_message("Paris: Victoire:1, Défaite:-1");
 		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
-			current_player = get_player(gameboard, (player_index/2)%2, player_index%2); // comptage binaire jusqu'à 4 pour itérer sur les player
+			current_player = get_player_by_id(player_index);
 			bet = ask_gamble(current_player);
 			set_slate(current_player, bet);
 		}
@@ -80,7 +86,7 @@ int main() {
 		// Affichage des paris
 
 		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
-			current_player = get_player(gameboard, (player_index/2)%2, player_index%2); // comptage binaire jusqu'à 4 pour itérer sur les player
+			current_player = get_player_by_id(player_index);
 			bet = get_slate(current_player);
 
 			switch (bet) {
@@ -99,7 +105,7 @@ int main() {
 		// Deuxième pari des player
 
 		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
-			current_player = get_player(gameboard, (player_index/2)%2, player_index%2); // comptage binaire jusqu'à 4 pour itérer sur les player
+			current_player = get_player_by_id(player_index);
 			bet = ask_gamble(current_player);
 			set_slate(current_player, bet);
 		}
@@ -107,13 +113,13 @@ int main() {
 		// Placement des cartes
 
 		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
-			current_player = get_player(gameboard, (player_index/2)%2, player_index%2); // comptage binaire jusqu'à 4 pour itérer sur les player
+			current_player = get_player_by_id(player_index);
 			nb_cards = ask_number_of_played_cards(current_player);
 
 			for (int card_index = 0; card_index < nb_cards; card_index++) {
 				current_card = ask_card(current_player);
-				play_card(current_player, current_card);
 				remove_card_from_hand(current_player, current_card);
+				play_card(current_player, current_card);
 			}
 		}
 
@@ -127,8 +133,8 @@ int main() {
 				for (int card_index = 0; card_index < nb_cards; card_index++) {
 					current_card = get_played_card(current_player, 0); // index are reajusted when a card is removed
 					points[team_index] += get_value(current_card);
-					add_out_of_game_card(gameboard, current_card);
 					remove_played_card(current_player, current_card);
+					add_out_of_game_card(gameboard, current_card);
 				}
 			}
 
@@ -162,27 +168,6 @@ int main() {
 				}
 			}
 		}
-
-		// Cartes sur la table misent de côté
-
-		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
-			current_player = get_player(gameboard, (player_index/2)%2, player_index%2); // comptage binaire jusqu'à 4 pour itérer sur les player
-			nb_cards = get_number_of_played_cards(current_player);
-
-			for (int card_index = 0; card_index < nb_cards; card_index++) {
-				current_card = get_played_card(current_player, card_index);
-				remove_card_from_hand(current_player, current_card);
-				remove_played_card(current_player, current_card);
-				add_out_of_game_card(gameboard, current_card);
-			}
-		}
-
-		// Réinitialisation des variables utilisées dans la boucle de jeu
-
-		for (int team_index = 0; team_index < NB_TEAM; team_index++) {
-			points[team_index] = 0;
-		}
-		points[NB_TEAM] = -1;
 	}
 
 	display_end_game(gameboard);

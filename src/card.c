@@ -31,23 +31,21 @@ void free_card(card gamecard){
         return ;
     }
     for (int i=0;i < nombre;i++){//Recherche de la carte
-        if (tableau[i]==gamecard){
-            free(tableau[i]);//Suppression de la carte
+        if (tableau[i]->id == gamecard->id){
+            free(gamecard);//Libération de la mémoire allouée
             for (int j=i;j<nombre-1;j++){
                 tableau[j]=tableau[j+1];//Décaler de 1 place les élements du tableau
             }
-        nombre--;
-        if (nombre>0){
-            card* tableau2=realloc(tableau,(nombre)*sizeof(card));//Réallouer de la mémoire
-            if(tableau2!=NULL){
-                tableau=tableau2;//nouvelle liste
-         } 
+            nombre--;
+            if (nombre>0){
+                card* tableau2=realloc(tableau,(nombre)*sizeof(card));//Réallouer de la mémoire
+                if(tableau2!=NULL){
+                    tableau=tableau2;//nouvelle liste
+                }
+            }else{
+                free(tableau);
+                tableau=NULL;
             }
-        else{
-            free(tableau);
-            tableau=NULL;
-        }
-    free(gamecard);//Libération de la mémoire allouée
         }
     }
 }

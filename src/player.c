@@ -37,27 +37,25 @@ void free_player(player joueuse){
     }
     free(joueuse->main); //Libération du tableau des cartes en main
     free(joueuse->jouees);//Libération du tableau des cartes jouées
+
     for (int i=0;i < nombre;i++){ //Recherche du joueur
-        if (liste_joueurs[i]==joueuse){
-            free(liste_joueurs[i]);//suppression du joueur
+        if (liste_joueurs[i]->id==joueuse->id){
+            free(joueuse); //suppression du joueur
             for (int j=i;j<nombre-1;j++){
                 liste_joueurs[j]=liste_joueurs[j+1];//Décaler les élements de 1 place dans la liste
             }
-        nombre--;
-        if (nombre>0){
-            player* liste_joueurs2=realloc(liste_joueurs,(nombre)*sizeof(player*)); //Reallouer de la mémoire pour le joueurs
-            if(liste_joueurs2!=NULL){
-                liste_joueurs=liste_joueurs2;//nouvelle liste
-         } 
+            nombre--;
+            if (nombre>0){
+                player* liste_joueurs2=realloc(liste_joueurs,(nombre)*sizeof(player*)); //Reallouer de la mémoire pour le joueurs
+                if(liste_joueurs2!=NULL){
+                    liste_joueurs=liste_joueurs2;//nouvelle liste
+                } 
+            }else{
+                free(liste_joueurs);
+                liste_joueurs=NULL;
             }
-        else{
-            free(liste_joueurs);
-            liste_joueurs=NULL;
-        }
         }
     }
-    free(joueuse);//Libération de la structure
-    
 }
 
 int get_player_id(player joueuse){
@@ -105,20 +103,22 @@ card get_card_in_hand(player joueuse, int card_index){
 
 
 void remove_card_from_hand(player joueuse,card carte){
-    if (joueuse == NULL){
+    if (joueuse == NULL || carte == NULL){
         return;
     }
-    for (int i=0;i<joueuse->carte_main;i++){
-        if (get_card_in_hand(joueuse,i)==carte ){ // Devrait comparer les id des cartes
-            for (int j=i;j<joueuse->carte_main - 1;j++){
-                joueuse->main[j]=joueuse->main[j+1];//Décaler d'une place les cartes à partir de la position de la carte supprimée
+
+    for (int i = 0; i < joueuse->carte_main; i++){
+        if (get_card_id(get_card_in_hand(joueuse, i)) == get_card_id(carte)) {
+            for (int j = i; j < (joueuse->carte_main - 1); j++) {
+                joueuse->main[j] = joueuse->main[j+1]; //Décaler d'une place les cartes à partir de la position de la carte supprimée
             }
-            }
-        joueuse->carte_main--; 
-        joueuse->main=realloc(joueuse->main,(joueuse->carte_main )*sizeof(card));
-        
-    } 
+            
+            joueuse->carte_main--;
+            joueuse->main=realloc(joueuse->main,(joueuse->carte_main )*sizeof(card));
+            return;
+        }
     }
+}
 
 
 
@@ -156,13 +156,15 @@ void remove_played_card(player joueuse,card carte){
     if (joueuse ==NULL){
         return;
     }
-    for (int i=0;i<joueuse->carte_jouees;i++){ 
-        if (get_played_card(joueuse,i)==carte){ 
-            for (int j=i;j<joueuse->carte_jouees-1;j++){
-                joueuse->jouees[j]=joueuse->jouees[j+1];//Décaler d'une place les cartes à partir de la position de la carte supprimée
+
+    for (int i = 0; i < joueuse->carte_jouees; i++) { 
+        if (get_card_id(get_played_card(joueuse,i)) == get_card_id(carte)) { 
+            for (int j = i ; j < (joueuse->carte_jouees-1); j++) {
+                joueuse->jouees[j] = joueuse->jouees[j+1];//Décaler d'une place les cartes à partir de la position de la carte supprimée
             }
-        joueuse->carte_jouees--;
-        joueuse->jouees=realloc(joueuse->jouees,(joueuse->carte_jouees)*sizeof(card));//Réallouer de la mémoire 
+            joueuse->carte_jouees--;
+            joueuse->jouees=realloc(joueuse->jouees,(joueuse->carte_jouees)*sizeof(card));//Réallouer de la mémoire 
+            return;
         }
     }
 }
