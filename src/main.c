@@ -56,7 +56,7 @@ int main() {
 
 	mix_cards(deck, 3); // nombre de mélange modifiable, ici 3
 	for (int card_index = 0; card_index < NB_CARD; card_index++) {
-		current_player = get_player(gameboard, (card_index/2)%2, card_index%2); // comptage binaire jusqu'à 4 pour distribuer les cartes
+		current_player = get_player(gameboard, card_index%2, (card_index/2)%2); // comptage binaire jusqu'à 4 pour distribuer les cartes
 		add_card_to_hand(current_player, deck[card_index]);
 	}
 	display_message("Cards distiributed");
@@ -80,6 +80,12 @@ int main() {
 		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
 			current_player = get_player_by_id(player_index);
 			bet = ask_gamble(current_player);
+			
+			while (bet != 1 && bet != -1) {
+				display_message("Invalid bet! You can only bet 1 for \"Victoire\" or -1 for \" Défaite\"!");
+				bet = ask_gamble(current_player);
+			}
+
 			set_slate(current_player, bet);
 		}
 
@@ -107,14 +113,25 @@ int main() {
 		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
 			current_player = get_player_by_id(player_index);
 			bet = ask_gamble(current_player);
+			
+			while (bet != 1 && bet != -1) {
+				display_message("Invalid bet! You can only bet 1 for \"Victoire\" or -1 for \" Défaite\"!");
+				bet = ask_gamble(current_player);
+			}
+
 			set_slate(current_player, bet);
 		}
-
+		
 		// Placement des cartes
 
 		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
 			current_player = get_player_by_id(player_index);
 			nb_cards = ask_number_of_played_cards(current_player);
+
+			while (nb_cards != 1 && nb_cards != 2) {
+				display_message("Invalid amount! You can only play 1 or 2 cards!");
+				nb_cards = ask_number_of_played_cards(current_player);
+			}
 
 			for (int card_index = 0; card_index < nb_cards; card_index++) {
 				current_card = ask_card(current_player);
@@ -123,7 +140,7 @@ int main() {
 			}
 		}
 
-		// Points des cartes et comparaison
+		// Compte des points des cartes jouées et comparaison
 
 		for (int team_index = 0; team_index < NB_TEAM; team_index++) {
 			for (int player_index = 0; player_index < NB_PLAYER_IN_TEAM; player_index++) {
@@ -147,11 +164,11 @@ int main() {
 			}
 		}
 
-		// Points des équipes
+		// Scores des équipes
 
 		if (best_team != -1) { // no points given in case of a tie
 			for (int player_index = 0; player_index < (NB_TEAM*NB_PLAYER_IN_TEAM); player_index++) {
-				current_player = get_player(gameboard, (player_index/2)%2, player_index%2); // comptage binaire jusqu'à 4 pour itérer sur les player
+				current_player = get_player(gameboard, player_index%2, (player_index/2)%2); // comptage binaire jusqu'à 4 pour itérer sur les player
 				bet = get_slate(current_player);
 
 				if (bet == -1) { // Défaite
@@ -169,6 +186,8 @@ int main() {
 			}
 		}
 	}
+
+	// Libération de la mémoire
 
 	display_end_game(gameboard);
 
