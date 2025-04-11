@@ -1,4 +1,4 @@
 /**
  * 
  */
-int antimirroir(board, int, int);
+int antimirroir(board, int, player, int);

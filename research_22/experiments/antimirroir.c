@@ -18,18 +18,65 @@ int random_bet() {
  * adversaires parient différemment, pariez aléatoirement la deuxième fois. Jouez
  * ensuite comme l'algorithme agressif. 
  */
-int antimirroir(board gameboard, int opponent_index, int first_turn) {
-    int* first_bets = calloc(opponent_index, sizeof(int));
 
-    if (first_turn == 1) return random_bet();
+/**
+ * modes : 
+ *  - 0: 1er pari
+ *  - 1: 2ème pari
+ *  - 2: nombre de carte à jouer
+ *  - 3: carte à jouer
+ */
+int antimirroir(board gameboard, int mode, player joueuse, int opponent_team) {
+    if (mode == 0) { // 1er pari
+        return random_bet();
+    }
 
-    // Récuperation des paris
-    first_bets[0] = get_slate(get_player(gameboard, opponent_index, 0));
-    first_bets[1] = get_slate(get_player(gameboard, opponent_index, 1));
+    if (mode == 1) { // 2ème pari
+        // Récuperation des paris adversaires
+        int bet1 = get_slate(get_player(gameboard, opponent_team, 0));
+        int bet2 = get_slate(get_player(gameboard, opponent_team, 1));
 
-    if (first_bets[0] != first_bets[1]) return random_bet();
-    if (first_bets[0] == 1) return -1;
-    return 1;
+        if (bet1 != bet2) return random_bet(); // les adversaires ont des paris différents
+        if (bet1 == 1) return -1; // ils parient tous les deux "Victoire"
+        return 1; // ils parient tous les deux "Défaite"
+    }
+
+    if (mode == 2) { // nombre de carte à jouer
+        if (get_slate(joueuse) == 1) return 2;
+        return 1;
+    }
+
+    if (mode == 3) { // carte à jouer
+        int nb_cards = get_size_of_hand(joueuse);
+        int out_index = -1;
+        int value;
+
+        if (get_slate(joueuse) == 1) { // à parier "Victoire"
+            int max_value = -__INT32_MAX__;
+
+            for (int card_index = 0; card_index < nb_cards; card_index++) {
+                value = get_value(get_card_in_hand(joueuse, card_index));
+                if (max_value < value) {
+                    max_value = value;
+                    out_index = card_index;
+                }
+            }
+
+            return out_index;
+        } else { // à parier "Défaite"
+            int min_value = __INT32_MAX__;
+
+            for (int card_index = 0; card_index < nb_cards; card_index++) {
+                value = get_value(get_card_in_hand(joueuse, card_index));
+                if (min_value > value) {
+                    min_value = value;
+                    out_index = card_index;
+                }
+            }
+
+            return out_index;
+        }
+    }
 }
 
 /**
@@ -39,19 +86,53 @@ int antimirroir(board gameboard, int opponent_index, int first_turn) {
  * envoie ensuite ses deux plus grandes cartes dans le premier cas, ou sa carte s'il
  * ne lui en reste q'une. Dans le second cas, elle envoie sa plus petite carte.
  */
-int aggressive(player joueuse) {
-    int min_value = __INT32_MAX__, max_value = -min_value;
+
+ /**
+ * modes : 
+ *  - 0: 1er pari
+ *  - 1: 2ème pari
+ *  - 2: nombre de carte à jouer
+ *  - 3: carte à jouer
+ */
+int aggressive(player joueuse, int mode) {
     int nb_cards = get_size_of_hand(joueuse);
     int current_value = 0;
-
-    for (int card_index = 0; card_index < nb_cards; card_index++) {
-        current_value = get_value(get_card_in_hand(joueuse, card_index));
-
-        if (min_value > current_value) min_value = current_value;
-        if (max_value < current_value) max_value = current_value;
-    }
+    
+    int max_value = get_card_in_hand(joueuse, get_extreme_index(joueuse, 0));
+    int min_value = get_card_in_hand(joueuse, get_extreme_index(joueuse, 1));
 
     // A - 1 >= 5 - B  <=>  A + B >= 6
     if (min_value + max_value < 6) return -1;
     else return 1;
 }
+
+/**
+ * modes :
+ *  - 0: max
+ *  - 1: min
+ */
+int get_extreme_index(player joueuse, int mode) {
+    int nb_cards = get_size_of_hand(joueuse);
+    int min_value = __INT32_MAX__;
+    int max_value = -__INT32_MAX__;
+    int out_index = -1;
+    int value;
+
+    for (int card_index = 0; card_index < nb_cards; card_index++) {
+        value = get_value(get_card_in_hand(joueuse, card_index));
+
+        if (mode == 0 && max_value < value) {
+            max_value = value;
+            out_index = card_index;
+        }
+
+        if (mode == 1 && min_value > value) {
+            min_value = value;
+            out_index = card_index;
+        }
+    }
+
+    return out_index;
+}
+
+int aggressive_card();

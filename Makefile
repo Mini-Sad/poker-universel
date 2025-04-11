@@ -22,4 +22,4 @@ $(OBJDIR)/main.o: $(SRCDIR)/main.c $(INCDIR)/board.h $(INCDIR)/player.h $(INCDIR
 	$(CC) -o $@ -c $<
 
 $(BINDIR)/poker-universel: $(OBJDIR)/main.o $(OBJDIR)/board.o $(OBJDIR)/player.o $(OBJDIR)/interface.o $(OBJDIR)/card.o 
-	$(CC) -o $@ $^
+	$(CC) -g -o $@ $^

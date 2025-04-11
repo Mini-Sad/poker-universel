@@ -172,12 +172,16 @@ int main() {
 
 	display_end_game(gameboard);
 
-	for (int i = 0; i < NB_CARD; i++) free_card(deck[i]);
+	free(points);
 	free(deck);
 
+	for (int i = 0; i < NB_CARD; i++) {
+		current_card = get_card_by_id(i);
+		free_card(current_card);
+	}
 
 	for (int i = 0; i < (NB_PLAYER_IN_TEAM*NB_TEAM); i++) {
-		current_player = get_player(gameboard, (i/2)%2, i%2); // comptage binaire jusqu'à 4 pour itérer sur les player
+		current_player = get_player_by_id(i);
 		free_player(current_player);
 	}
 	free_board(gameboard);
