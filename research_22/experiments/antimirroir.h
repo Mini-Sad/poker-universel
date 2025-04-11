@@ -1,0 +1,4 @@
+/**
+ * 
+ */
+void antimirroir(void);
