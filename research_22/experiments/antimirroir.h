@@ -1,4 +1,4 @@
 /**
  * 
  */
-void antimirroir(void);
+int antimirroir(board, int, int);
