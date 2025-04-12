@@ -1,7 +1,3 @@
-Below is an example README in English that explains how to compile and run your experiments:
-
----
-
 # Experiment Documentation for the Antimirror Method
 
 This folder contains the necessary files to run a series of experiments to evaluate the **antimirror** method (Task D.2). The experiments are designed to measure:
