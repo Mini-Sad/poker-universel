@@ -1,6 +1,6 @@
 #include "aggressive.h"
-#include "../include/player.h"
-#include "../include/card.h"
+#include "../../include/player.h"
+#include "../../include/card.h"
 #include <limits.h>
 #include <stdlib.h>
 

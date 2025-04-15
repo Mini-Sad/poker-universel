@@ -1,8 +1,8 @@
 #ifndef AGGRESSIVE_H
 #define AGGRESSIVE_H
 
-#include "../include/player.h"
-#include "../include/board.h"
+#include "../../include/player.h"
+#include "../../include/board.h"
 
 /**
  * @brief Returns the extreme index in the player's hand.

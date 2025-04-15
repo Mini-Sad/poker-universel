@@ -46,14 +46,12 @@ int aggressive_number_cards_to_play(player joueuse) {
 }
 
 int aggresive_card_to_play(player joueuse) {
-    int nb_cards = get_size_of_hand(joueuse);
     int out_index = -1;
-    int value;
 
     if (get_slate(joueuse) == 1) { // à parier "Victoire"
-        out_index = get_extreme_index(joueuse, 0);
+        out_index = get_extreme_index(joueuse, 0); // récupère l'index max
     } else { // à parier "Défaite"
-        out_index = get_extreme_index(joueuse, 1);
+        out_index = get_extreme_index(joueuse, 1); // récupère l'index min
     }
 
     return out_index;
@@ -97,6 +95,8 @@ int antimirroir(board gameboard, int mode, player joueuse, int opponent_team) {
     if (mode == 3) { // carte à jouer
         return aggresive_card_to_play(joueuse);
     }
+
+    return 0;
 }
 
 /**
@@ -115,8 +115,8 @@ int antimirroir(board gameboard, int mode, player joueuse, int opponent_team) {
  */
 int aggressive(player joueuse, int mode) {
     if (mode == 0) {
-        int max_value = get_card_in_hand(joueuse, get_extreme_index(joueuse, 0));
-        int min_value = get_card_in_hand(joueuse, get_extreme_index(joueuse, 1));
+        int max_value = get_value(get_card_in_hand(joueuse, get_extreme_index(joueuse, 0)));
+        int min_value = get_value(get_card_in_hand(joueuse, get_extreme_index(joueuse, 1)));
 
         // A - 1 >= 5 - B  <=>  A + B >= 6
         if (min_value + max_value < 6) return -1;
@@ -130,4 +130,6 @@ int aggressive(player joueuse, int mode) {
     if (mode == 2) {
         return aggresive_card_to_play(joueuse);
     }
+
+    return 0;
 }

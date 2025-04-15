@@ -1,6 +1,10 @@
 #ifndef __ANTIMIRROIR_H__
 #define __ANTIMIRROIR_H__
 
+#include "../../include/board.h" // pour le type board
+#include "../../include/player.h" // pour le type player
+
+
 /**
  * \brief Implémentation de la stratégie antimirroir
  * \param gameboard le plateau de la partie actuelle
@@ -12,6 +16,7 @@
  *  - 3: carte à jouer
  * \param joueuse la joueuse qui utilise la stratégie
  * \param opponent_team l'id de l'équipe adversaire
+ * \return la décision correspondant au mode suivant la stratégie antimirroir 
  */
 int antimirroir(board, int, player, int);
 
