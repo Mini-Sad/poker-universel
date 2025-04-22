@@ -62,7 +62,7 @@ double P_approx_1_main(int i, int j, int n) {
 
 
 double* P_approx_1(int n) {
-	double* proportion = malloc(6 * sizeof(double));
+	double* proportion = calloc(6, sizeof(double));
 	int* main;
 
 	for (int d = 0; d < n; d++) {
@@ -113,7 +113,7 @@ double* P_approx_1(int n) {
 
 // void print_intlist(int* list, int size) {
 // 	for (int i = 0; i < size; i++) {
-	// 		printf("[%d] -> ", list[i]);
+// 		printf("[%d] -> ", list[i]);
 // 	}
 // 	printf("[]\n");
 // }
@@ -124,7 +124,6 @@ double* P_approx_1(int n) {
 // 	}
 // 	printf("[]\n");
 // }
-
 
 // // tests des fonctions 
 // int main() {
