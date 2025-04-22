@@ -1,13 +1,6 @@
 #include <stdlib.h>
 #include "etude-empirique-de-la-main-de-J1.h"
 
-void swap(int* a, int* b) {
-	int tmp = *a;
-	*a = *b;
-	*b = tmp;
-}
-
-
 int* distrib(int* pioche) {
 	/**
 	 * Implémentation :
