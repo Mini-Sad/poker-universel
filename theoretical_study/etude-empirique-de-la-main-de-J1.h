@@ -1,3 +1,6 @@
+#ifndef __TACHE_C3__
+#define __TACHE_C3__
+
 /**
  * simule une distribution de 2 cartes de la pioche
  */
@@ -27,3 +30,5 @@ double P_approx_1_main(int i, int j, int n);
  * (3, 3) : 5
  */
 double* P_approx_1(int n);
+
+#endif // __TACHE_C3__
