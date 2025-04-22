@@ -8,28 +8,29 @@ void swap(int* a, int* b) {
 }
 
 
-
-/**
- * On choisit un nombre i1 entre 1 et 6 puis i2' entre 1 et 5
- * (entre 0 et 5 puis entre 0 et 4 pour des indices)
- * si i1 <= i2 on considère l'indice i2 = i2' + 1, sinon on garde i2', càd i2 = i2'
- */
 int* distrib(int* pioche) {
+	/**
+	 * Implémentation :
+	 * On choisit un nombre i1 entre 1 et 6 puis i2' entre 1 et 5
+	 * (entre 0 et 5 puis entre 0 et 4 pour des indices)
+	 * si i1 <= i2 on considère l'indice i2 = i2' + 1, sinon on garde i2', càd i2 = i2'
+	 */
+	
 	int i1, i2;
 	int* valeurs = malloc(2 * sizeof(int));
 
 	i1 = rand() % 6;
 	i2 = rand() % 5;
 
-	// si i2 < i1 on ne fait rien
 	if (i1 <= i2) {
-		i2++;
-		// pour garder l'ordre i2 < i1
-		swap(&i1, &i2);
+		i2 += 1;
+		valeurs[0] = pioche[i1];
+		valeurs[1] = pioche[i2];
+	} else {
+		valeurs[0] = pioche[i2];
+		valeurs[1] = pioche[i1];
 	}
 
-	valeurs[0] = pioche[i2];
-	valeurs[1] = pioche[i1];
 	return valeurs;
 }
 
@@ -50,6 +51,8 @@ double P_approx_1_main(int i, int j, int n) {
 		if ((main[0] == i) && (main[1] == j)) {
 			proportion++;
 		}
+
+		free(main);
 	}
 
 	proportion /= n; // normalisation
@@ -65,16 +68,35 @@ double* P_approx_1(int n) {
 	for (int d = 0; d < n; d++) {
 		main = main_J1();
 
-		if (main[1] == 1) proportion[0] += 1; // cas (1, 1)
-		else if (main[0] == 3) proportion[5] += 1; // cas (3, 3)
-		else if (main[0] == 1) {
-			if (main[1] == 2) proportion[1] += 1; // cas (1, 2)
-			else proportion[2] += 1; // cas (1, 3)
+		if (main[1] == 1) { // cas (1, 1)
+			proportion[0] += 1;
 		}
-		else { // main[0] == 2, cas (2, X)
-			if (main[1] == 2) proportion[3] += 1; // cas (2, 2)
-			else proportion[4] += 1; // cas (2, 3)
+		
+		else if (main[0] == 1) { // cas (1, X)
+			if (main[1] == 2) { // cas (1, 2)
+				proportion[1] += 1;
+			}
+			
+			else { // main[1] == 3, cas (1, 3)
+				proportion[2] += 1;
+			}
 		}
+		
+		else if (main[0] == 2) { // cas (2, X)
+			if (main[1] == 2) { // cas (2, 2)
+				proportion[3] += 1;
+			}
+
+			else { // main[1] == 3, cas (2, 3)
+				proportion[4] += 1;
+			}
+		}
+		
+		else { // main[0] == 3, cas (3, 3)
+			proportion[5] += 1;
+		} 
+
+		free(main);
 	}
 
 	for (int i = 0; i < 6; i++) {
@@ -83,6 +105,8 @@ double* P_approx_1(int n) {
 
 	return proportion;
 }
+
+
 
 // #include <stdio.h>
 // #include <time.h>
