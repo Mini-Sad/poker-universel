@@ -10,8 +10,7 @@ all: $(BINDIR)/poker-universel
 
 clean:
 	rm $(OBJDIR)/*.o
-	rm $(BINDIR)/poker-universel
-	rm $(BINDIR)/experiments
+	rm $(BINDIR)/*
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c $(INCDIR)/%.h
 	$(CC) -o $@ -c $<

@@ -47,7 +47,7 @@ int antimirroir(board gameboard, int mode, player joueuse, int opponent_team) {
     }
 
     if (mode == 3) { // carte à jouer
-        return aggresive_card_to_play(joueuse);
+        return aggressive_card_to_play(joueuse);
     }
 
     return 0;

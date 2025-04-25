@@ -38,7 +38,7 @@ int aggressive_number_cards_to_play(player joueuse) {
     return 1;
 }
 
-int aggresive_card_to_play(player joueuse) {
+int aggressive_card_to_play(player joueuse) {
     int out_index = -1;
 
     if (get_slate(joueuse) == 1) { // à parier "Victoire"
@@ -79,7 +79,7 @@ int aggressive(player joueuse, int mode) {
     }
 
     if (mode == 2) {
-        return aggresive_card_to_play(joueuse);
+        return aggressive_card_to_play(joueuse);
     }
 
     return 0;
