@@ -4,25 +4,31 @@
 #include "etude-empirique-de-la-main-de-J1.h"
 #include "tache6.h"
 
-void swap(int* a, int* b); 
 
 
 int* distrib2(int* pioche) {
-	int r, i1, i2;
+	/**
+	 * Implémentation :
+	 * On choisit un nombre i1 entre 1 et 6 puis i2' entre 1 et 5
+	 * (entre 0 et 5 puis entre 0 et 4 pour des indices)
+	 * si i1 <= i2 on considère l'indice i2 = i2' + 1, sinon on garde i2', càd i2 = i2'
+	 */
+	
+	int i1, i2;
 	int* valeurs = malloc(2 * sizeof(int));
 
-	r = rand();
-	i1 = r % 4;
-	r = rand();
-	i2 = r % 3;
+	i1 = rand() % 4;
+	i2 = rand() % 3;
 
 	if (i1 <= i2) {
-		i2++;
-		swap(&i1, &i2);
+		i2 += 1;
+		valeurs[0] = pioche[i1];
+		valeurs[1] = pioche[i2];
+	} else {
+		valeurs[0] = pioche[i2];
+		valeurs[1] = pioche[i1];
 	}
 
-	valeurs[0] = pioche[i2];
-	valeurs[1] = pioche[i1];
 	return valeurs;
 }
 
@@ -66,15 +72,9 @@ double P_approx_2_1_main(int i1,int j1,int i,int j,int n){
 
 double* P_approx_2_1(int i, int j, int n) {
     double* proportion = malloc(6 * sizeof(double));
-
-    int* main1;
     int* main2;
-    int condition = 0;
 
     for (int d = 0; d < n; d++) {
-        main1 = main_J1();
-        if (main1[0] == i && main1[1] == j) {
-            condition++;
             main2 = main_J2(i, j);
 
             if (main2[1] == 1) {
@@ -91,18 +91,12 @@ double* P_approx_2_1(int i, int j, int n) {
 
             free(main2);
         }
-        free(main1);
-    }
 
-    if (condition == 0) {
-        for (int k = 0; k < 6; k++) {
-            proportion[k] = 0.0;
+ 
+    for (int k = 0; k < 6; k++) {
+            proportion[k] /= n;
         }
-    } else {
-        for (int k = 0; k < 6; k++) {
-            proportion[k] /= condition;
-        }
-    }
+    
 
     return proportion;
 }
@@ -122,14 +116,10 @@ void print_floatlist(double* list, int size) {
     }
     printf("[]\n");
 }
-
+/*
 int main() {
     srand(time(NULL));
-   
-
-    int* main1 = main_J1();
-   print_intlist(main1, 2);
-   int* main2=main_J2(main1[0],main1[1]);
+   int* main2=main_J2(1,3);
    print_intlist(main2,2);
 
    double proportion = P_approx_2_1_main(2,3,1,1, 100000);
@@ -137,6 +127,7 @@ int main() {
    
 
 
-    double* proportions = P_approx_2_1(1,3,100000);
+    double* proportions = P_approx_2_1(2,3,100000);
     print_floatlist(proportions, 6);
 }
+    */
