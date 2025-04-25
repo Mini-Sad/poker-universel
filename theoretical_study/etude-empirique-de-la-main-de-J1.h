@@ -14,13 +14,13 @@ int* main_J1(void);
 
 
 /**
- * renvoie un floattant correspondant à la proportion de la main (i, j) en n distributions
+ * renvoie un floattant correspondant à la proportion de la main (i, j) obtenue par J1 en n distributions
  */
 double P_approx_1_main(int i, int j, int n);
 
 
 /**
- * renvoie une liste de flottant correspondant au proportion de chaque main en n distributions
+ * renvoie une liste de flottant correspondant au proportion de chacune des mains obtenues par J1 en n distributions
  * correspondance entre les mains et leur indice dans la liste :
  * (1, 1) : 0
  * (1, 2) : 1
