@@ -22,15 +22,15 @@ $(OBJDIR)/main.o: $(SRCDIR)/main.c $(INCDIR)/board.h $(INCDIR)/player.h $(INCDIR
 $(BINDIR)/poker-universel: $(OBJDIR)/main.o $(OBJDIR)/board.o $(OBJDIR)/player.o $(OBJDIR)/interface.o $(OBJDIR)/card.o 
 	$(CC) -g -o $@ $^
 
-# --- Experiment files (in EXPDIR) ---
-experiment: $(BINDIR)/experiments
-
-$(OBJDIR)/%.o: $(EXPDIR)/%.c $(EXPDIR)/%.h
+# ---- Experiments ----
+$(OBJDIR)/experiment1.o: $(EXPDIR)/experiment1.c
 	$(CC) -o $@ -c $<
 
-$(OBJDIR)/run_experiments.o: $(EXPDIR)/run_experiments.c
+$(OBJDIR)/antimirroir.o: $(EXPDIR)/antimirroir.c
 	$(CC) -o $@ -c $<
 
-$(BINDIR)/experiments: $(OBJDIR)/run_experiments.o $(OBJDIR)/board.o $(OBJDIR)/player.o $(OBJDIR)/card.o $(OBJDIR)/antimirroir.o $(OBJDIR)/aggressive.o
-	$(CC) -o $@ $^
+$(OBJDIR)/aggressive.o: $(EXPDIR)/aggressive.c
+	$(CC) -o $@ -c $<
 
+$(BINDIR)/experiments: $(OBJDIR)/experiment1.o $(OBJDIR)/board.o $(OBJDIR)/player.o $(OBJDIR)/card.o $(OBJDIR)/antimirroir.o $(OBJDIR)/aggressive.o
+	$(CC) -g -o $@ $^
