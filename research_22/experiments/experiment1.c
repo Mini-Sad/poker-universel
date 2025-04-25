@@ -1,128 +1,112 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-
 #include "../../include/board.h"
 #include "../../include/player.h"
 #include "../../include/card.h"
 #include "antimirroir.h"
 #include "aggressive.h"
 
-#define NB_TEAMS 2
-#define NB_PLAYERS_PER_TEAM 2
-#define NB_CARDS 20
 #define NB_RUNS 10
-#define MIN_ROUNDS 3
-#define MAX_ROUNDS 20
-
-// Helper to create a deck with only 1s and 2s
-void create_deck(card *deck) {
-    for (int i = 0; i < NB_CARDS; i++) {
-        deck[i] = create_card();
-        set_value(deck[i], (i % 2) + 1); // alternate between 1 and 2
-    }
-}
-
-// Simple shuffle
-void shuffle_deck(card *deck) {
-    for (int i = NB_CARDS - 1; i > 0; i--) {
-        int j = rand() % (i + 1);
-        card tmp = deck[i];
-        deck[i] = deck[j];
-        deck[j] = tmp;
-    }
-}
+#define NB_ROUNDS 5
 
 int main() {
     srand(time(NULL));
-    FILE *output = fopen("results_exp1.csv", "w");
-    fprintf(output, "rounds,run,antimirroir_win,time_ms\n");
+    FILE *fp = fopen("results_exp2.csv", "w");
+    if (!fp) {
+        perror("Failed to open results_exp2.csv");
+        return 1;
+    }
 
-    for (int rounds = MIN_ROUNDS; rounds <= MAX_ROUNDS; rounds++) {
+    fprintf(fp, "hand_size,run,antimirroir_win,time_ms,cards_played\n");
+
+    for (int hand_size = 2; hand_size <= 10; hand_size += 2) {
         for (int run = 0; run < NB_RUNS; run++) {
-            clock_t start_time = clock();
-
             board gameboard = create_board();
-            player p0 = create_player();
-            player p1 = create_player();
-            add_team(gameboard); // team 0
-            add_team(gameboard); // team 1
+            add_team(gameboard);
+            add_team(gameboard);
+
+            player p0 = create_player(); // antimirroir
+            player p1 = create_player(); // aggressive
+
             add_player_to_team(gameboard, 0, p0);
             add_player_to_team(gameboard, 1, p1);
 
-            card deck[NB_CARDS];
-            create_deck(deck);
-            shuffle_deck(deck);
-
-            // Distribute cards
-            for (int i = 0; i < NB_CARDS; i++) {
-                if (i % 2 == 0) add_card_to_hand(p0, deck[i]);
-                else add_card_to_hand(p1, deck[i]);
+            for (int i = 0; i < hand_size; i++) {
+                card c = create_card();
+                set_value(c, (rand() % 2) + 1);
+                add_card_to_hand(p0, c);
+            }
+            for (int i = 0; i < hand_size; i++) {
+                card c = create_card();
+                set_value(c, (rand() % 2) + 1);
+                add_card_to_hand(p1, c);
             }
 
-            // Play rounds
-            for (int r = 0; r < rounds; r++) {
-                // First bet
+            int wins = 0, cards_played = 0;
+            double time_taken = 0.0;
+
+            for (int r = 0; r < NB_ROUNDS; r++) {
                 set_slate(p0, antimirroir(gameboard, 0, p0, 1));
                 set_slate(p1, aggressive(p1, 0));
-
-                // Second bet
                 set_slate(p0, antimirroir(gameboard, 1, p0, 1));
-                set_slate(p1, aggressive(p1, 0));
 
-                // Number of cards
-                int nb_cards_0 = antimirroir(gameboard, 2, p0, 1);
-                int nb_cards_1 = aggressive(p1, 1);
+                clock_t start = clock();
+                int nb = antimirroir(gameboard, 2, p0, 1);
+                int max_playable = get_size_of_hand(p0);
+                if (nb > max_playable) nb = max_playable;
 
-                for (int k = 0; k < nb_cards_0; k++) {
-                    card c = get_card_in_hand(p0, antimirroir(gameboard, 3, p0, 1));
-                    remove_card_from_hand(p0, c);
-                    play_card(p0, c);
+                for (int i = 0; i < nb; i++) {
+                    int idx = antimirroir(gameboard, 3, p0, 1);
+                    if (idx >= 0 && idx < get_size_of_hand(p0)) {
+                        card c = get_card_in_hand(p0, idx);
+                        remove_card_from_hand(p0, c);
+                        play_card(p0, c);
+                        cards_played++;
+                    }
                 }
-                for (int k = 0; k < nb_cards_1; k++) {
-                    card c = get_card_in_hand(p1, aggressive(p1, 2));
-                    remove_card_from_hand(p1, c);
-                    play_card(p1, c);
+                clock_t end = clock();
+                time_taken += ((double)(end - start)) / CLOCKS_PER_SEC * 1000.0;
+
+                int na = aggressive(p1, 1);
+                int p1_hand = get_size_of_hand(p1);
+                if (na > p1_hand) na = p1_hand;
+
+                for (int i = 0; i < na; i++) {
+                    int idx = aggressive(p1, 2);
+                    if (idx >= 0 && idx < get_size_of_hand(p1)) {
+                        card c = get_card_in_hand(p1, idx);
+                        remove_card_from_hand(p1, c);
+                        play_card(p1, c);
+                    }
                 }
 
-                // Score count
                 int score0 = 0, score1 = 0;
-                int nb_played0 = get_number_of_played_cards(p0);
-                int nb_played1 = get_number_of_played_cards(p1);
-                for (int i = 0; i < nb_played0; i++) {
-                    card c = get_played_card(p0, i);
+                int n0 = get_number_of_played_cards(p0);
+                for (int i = 0; i < n0; i++) {
+                    card c = get_played_card(p0, 0);
                     score0 += get_value(c);
+                    remove_played_card(p0, c);
                 }
-                for (int i = 0; i < nb_played1; i++) {
-                    card c = get_played_card(p1, i);
+                int n1 = get_number_of_played_cards(p1);
+                for (int i = 0; i < n1; i++) {
+                    card c = get_played_card(p1, 0);
                     score1 += get_value(c);
+                    remove_played_card(p1, c);
                 }
 
-                if (score0 > score1) set_score_of_team(gameboard, 0, get_score_of_team(gameboard, 0) + 1);
-                else if (score1 > score0) set_score_of_team(gameboard, 1, get_score_of_team(gameboard, 1) + 1);
-
-                // Clear table
-                while (get_number_of_played_cards(p0)) {
-                    remove_played_card(p0, get_played_card(p0, 0));
-                }
-                while (get_number_of_played_cards(p1)) {
-                    remove_played_card(p1, get_played_card(p1, 0));
+                if (score0 > score1) {
+                    wins++;
                 }
             }
 
-            int antimirroir_won = get_score_of_team(gameboard, 0) > get_score_of_team(gameboard, 1) ? 1 : 0;
-            double elapsed = (double)(clock() - start_time) * 1000.0 / CLOCKS_PER_SEC;
-            fprintf(output, "%d,%d,%d,%.2f\n", rounds, run, antimirroir_won, elapsed);
-
-            // Cleanup
-            // for (int i = 0; i < NB_CARDS; i++) free_card(deck[i]);
-            // free_player(p0);
-            // free_player(p1);
+            int win = (wins > NB_ROUNDS / 2) ? 1 : 0;
+            fprintf(fp, "%d,%d,%d,%.2f,%d\n", hand_size, run, win, time_taken, cards_played);
             free_board(gameboard);
         }
     }
 
-    fclose(output);
-    printf("[✔] Experiment completed: results written to results_exp1.csv\n");
+    fclose(fp);
+    printf("[✔] Experiment 2 completed: results written to results_exp2.csv\n");
     return 0;
 }
