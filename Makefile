@@ -23,7 +23,7 @@ $(BINDIR)/poker-universel: $(OBJDIR)/main.o $(OBJDIR)/board.o $(OBJDIR)/player.o
 	$(CC) -g -o $@ $^
 
 # ---- Experiments ----
-$(OBJDIR)/experiment1.o: $(EXPDIR)/experiment1.c
+$(OBJDIR)/run_experiments.o: $(EXPDIR)/run_experiments.c
 	$(CC) -o $@ -c $<
 
 $(OBJDIR)/antimirroir.o: $(EXPDIR)/antimirroir.c
@@ -32,5 +32,5 @@ $(OBJDIR)/antimirroir.o: $(EXPDIR)/antimirroir.c
 $(OBJDIR)/aggressive.o: $(EXPDIR)/aggressive.c
 	$(CC) -o $@ -c $<
 
-$(BINDIR)/experiments: $(OBJDIR)/experiment1.o $(OBJDIR)/board.o $(OBJDIR)/player.o $(OBJDIR)/card.o $(OBJDIR)/antimirroir.o $(OBJDIR)/aggressive.o
+$(BINDIR)/experiments: $(OBJDIR)/run_experiments.o $(OBJDIR)/board.o $(OBJDIR)/player.o $(OBJDIR)/card.o $(OBJDIR)/antimirroir.o $(OBJDIR)/aggressive.o
 	$(CC) -g -o $@ $^
