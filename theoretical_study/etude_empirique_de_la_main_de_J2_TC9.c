@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include "tache6.h"
 #include "etude-empirique-de-la-main-de-J1.h"
+#include "etude_empirique_de_la_main_de_J2_TC9.h"
 
 
 
@@ -13,7 +14,7 @@ int* main_J2_incond() {
     return j2_hand;
 }
 
-// Approximates Proba(J2 gets exactly (i',j')) over n random simulations
+// Approximates Proba(J2 gets exactly (i,j)) over n random simulations
 double P_approx_2_main(int i, int j, int n) {
     double proportion = 0;
     int* main;
