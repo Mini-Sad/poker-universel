@@ -7,7 +7,7 @@ double P_approx_2_alter_main(int i2, int j2, int n) {
     double proportion = 0;
 
     for (int i1 = 1; i1 <= 3; i1++) {
-        for (int j1 = i1; j1 < 3; j1++) {
+        for (int j1 = i1; j1 <= 3; j1++) {
             double P1 = P_approx_1_main(i1, j1, n);
             double P2_1 = P_approx_2_1_main(i2, j2, i1, j1, n);
             proportion += P1 * P2_1;
