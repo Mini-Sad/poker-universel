@@ -4,12 +4,13 @@
 #include "../include/card.h"
 
 struct player {
-    int id; //identifiant
-    int pari; //pari
-    int carte_main; //nombres de cartes en main
-    int carte_jouees; //nombre de cartes jouées
-    card* main; // tableau contenant les cartes en main
-    card* jouees; // tableau contenant les cartes jouées
+    int id;           // identifiant
+    int pari;         // pari
+    int carte_main;   // nombres de cartes en main
+    int carte_jouees; // nombre de cartes jouées
+    card* main;       // tableau contenant les cartes en main
+    card* jouees;     // tableau contenant les cartes jouées
+    int jetons;       // nombre de jetons disponible
 };
 
 static int suivant=0; 
@@ -19,12 +20,15 @@ static int nombre=0;
 
 player create_player(void){
     player nouveau=malloc(sizeof(struct player)); //créer un nouveau joueur
-    nouveau->id=suivant++; //créer un identifiant unique
-    nouveau->pari=0; //Initialisation du pari 
-    nouveau->carte_main=0; //Initialisation de la carte en main
-    nouveau->carte_jouees=0;// Initialisation des cartes jouées
-    nouveau->main=NULL; //Initialisation du tableau de carte en main
-    nouveau->jouees=NULL; //Initialisation du tableau des cartes jouées
+
+    nouveau->id=suivant++;   // créer un identifiant unique
+    nouveau->pari=0;         // Initialisation du pari 
+    nouveau->carte_main=0;   // Initialisation de la carte en main
+    nouveau->carte_jouees=0; // Initialisation des cartes jouées
+    nouveau->main=NULL;      // Initialisation du tableau de carte en main
+    nouveau->jouees=NULL;    // Initialisation du tableau des cartes jouées
+    nouveau->jetons = 20;    // Valeur initiale de jetons
+
     liste_joueurs=realloc(liste_joueurs,(nombre + 1)*sizeof(player*));//Réallouer de la mémoire pour le tableau
     liste_joueurs[nombre]=nouveau;//Ajouter le nouveau joueur à la liste
     nombre++;//Incrémenter de 1 le nombre de joueurs
@@ -183,3 +187,12 @@ void set_slate(player joueuse,int n){
     joueuse->pari=n; // remplace  le pari de la joueuse par le pari codé avec l'entier donné en entrée
 }
 
+int get_tokens(player joueuse) {
+    if (joueuse == NULL) return -1;
+    return joueuse->jetons;
+}
+
+void set_tokens(player joueuse, int value) {
+    if (joueuse == NULL) return;
+    joueuse->jetons = value;
+}

@@ -106,4 +106,18 @@ int get_slate(player joueuse);
  */
 void set_slate(player joueuse, int n);
 
+/**
+ * @brief Get the amounts of tokens a player has
+ * @param joueuse the player
+ * @return The amount of tokens
+ */
+int get_tokens(player);
+
+/**
+ * @brief Set the amount of tokens a player has
+ * @param joueuse the player
+ * @param jetons the amount of tokens to set
+ */
+void set_tokens(player, int);
+
 #endif // PLAYER_H

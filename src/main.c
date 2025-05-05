@@ -76,13 +76,13 @@ int main() {
 
 		// Premier pari des player
 
-		display_message("Paris: Victoire:1, Défaite:-1");
+		display_message("Paris: Victoire:>0, Défaite:<0");
 		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
 			current_player = get_player_by_id(player_index);
 			bet = ask_gamble(current_player);
 			
 			while (bet != 1 && bet != -1) {
-				display_message("Invalid bet! You can only bet 1 for \"Victoire\" or -1 for \" Défaite\"!");
+				display_message("Invalid bet! You can only bet >0 for \"Victoire\" or <0 for \" Défaite\"!");
 				bet = ask_gamble(current_player);
 			}
 
@@ -95,18 +95,13 @@ int main() {
 			current_player = get_player_by_id(player_index);
 			bet = get_slate(current_player);
 
-			switch (bet) {
-			case -1:
+			if (bet > 0) {
 				display_message("Joueuse a parié \"Défaite\".");
-				break;
-			case 1:
+			} else { /* bet < 0 */
 				display_message("Joueuse a parié \"Victoire\".");
-				break;
-			default:
-				/* This case should never be reached */
-				break;
 			}
 		}
+
 
 		// Deuxième pari des player
 
@@ -115,7 +110,7 @@ int main() {
 			bet = ask_gamble(current_player);
 			
 			while (bet != 1 && bet != -1) {
-				display_message("Invalid bet! You can only bet 1 for \"Victoire\" or -1 for \" Défaite\"!");
+				display_message("Invalid bet! You can only bet >0 for \"Victoire\" or <0 for \" Défaite\"!");
 				bet = ask_gamble(current_player);
 			}
 
