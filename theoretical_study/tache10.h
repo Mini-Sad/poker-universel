@@ -1,3 +1,5 @@
+/* Tâche C.10 - Etude empirique alternative de la main de J2 */
+
 #ifndef __TACHE_C10__
 #define __TACHE_C10__
 

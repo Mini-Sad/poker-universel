@@ -1,3 +1,5 @@
+/* Tâche C.3 - Etude empirique de la main de J1 */
+
 #ifndef __TACHE_C3__
 #define __TACHE_C3__
 
