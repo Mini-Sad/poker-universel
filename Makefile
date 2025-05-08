@@ -13,7 +13,7 @@ clean:
 # Ajouter les dépendances qui manquent et modifier les noms des fichiers indiqués par tmp- 
 
 # Dépendances pour les fichiers objets
-$(OBJDIR)/tache3.o: $(DIR)/etude-empirique-de-la-main-de-J1.c $(DIR)/etude-empirique-de-la-main-de-J1.h
+$(OBJDIR)/tache3.o: $(DIR)/tache3.c $(DIR)/tache3.h
 	$(CC) $(CFLAGS) -o $@ -c $<
 
 $(OBJDIR)/tache6.o: $(DIR)/tache6.c $(DIR)/tache6.h $(DIR)/etude-empirique-de-la-main-de-J1.h
@@ -22,7 +22,7 @@ $(OBJDIR)/tache6.o: $(DIR)/tache6.c $(DIR)/tache6.h $(DIR)/etude-empirique-de-la
 $(OBJDIR)/etude_empirique_de_la_main_de_J2_TC9.o: $(DIR)/etude_empirique_de_la_main_de_J2_TC9.c $(DIR)/etude_empirique_de_la_main_de_J2_TC9.h $(DIR)/tache6.h $(DIR)/etude-empirique-de-la-main-de-J1.h
 	$(CC) $(CFLAGS) -o $@ -c $<
 
-$(OBJDIR)/tache10.o: $(DIR)/etude-empirique-alternative-de-la-main-de-J2.c $(DIR)/etude-empirique-alternative-de-la-main-de-J2.h
+$(OBJDIR)/tache10.o: $(DIR)/tache10.c $(DIR)/tache10.h
 	$(CC) $(CFLAGS) -o $@ -c $<
 
 $(OBJDIR)/csv_generator_TC11.o: $(DIR)/csv_generator_TC11.c $(DIR)/etude_empirique_de_la_main_de_J2_TC9.h $(DIR)/etude-empirique-alternative-de-la-main-de-J2.h
