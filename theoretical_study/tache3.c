@@ -1,5 +1,7 @@
+/* Tâche C.3 - Etude empirique de la main de J1 */
+
 #include <stdlib.h>
-#include "etude-empirique-de-la-main-de-J1.h"
+#include "tache3.h"
 
 int* distrib(int* pioche) {
 	/**

@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "etude-empirique-alternative-de-la-main-de-J2.h" // fo P_approx_2_alter() et P_approx_2_alter_main()
+#include "tache10.h" // fo P_approx_2_alter() et P_approx_2_alter_main()
 #include "etude_empirique_de_la_main_de_J2_TC9.h"          // for P_approx_2() et P_approx_2_main()
 
 int main() {

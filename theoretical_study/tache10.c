@@ -1,7 +1,9 @@
+/* Tâche C.10 - Etude empirique alternative de la main de J2 */
+
 #include <stdlib.h>
-#include "etude-empirique-de-la-main-de-J1.h"
+#include "tache3.h"
 #include "tache6.h"
-#include "etude-empirique-alternative-de-la-main-de-J2.h"
+#include "tache10.h"
 
 double P_approx_2_alter_main(int i2, int j2, int n) {
     double proportion = 0;

@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "tache6.h"
-#include "etude-empirique-de-la-main-de-J1.h"
+#include "tache3.h"
 #include "etude_empirique_de_la_main_de_J2_TC9.h"
 
 
