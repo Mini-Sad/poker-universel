@@ -1,53 +1,65 @@
-# Experiment Documentation for the Antimirror Method
+# 🧪 Experimentation Setup — Task D.2
 
-This folder contains the necessary files to run a series of experiments to evaluate the **antimirror** method (Task D.2). The experiments are designed to measure:
+This README explains how to compile and run the experiments for evaluating the `antimirroir` strategy against the baseline `aggressive` strategy. Two experiments are conducted and logged automatically.
 
-- The computation time (in milliseconds) taken by the player using the antimirror method for decision-making.
-- The win rate (score) of the team using the antimirror strategy compared to an aggressive strategy.
+## 🗂 Directory Structure
 
-## Directory Structure
+research_22/
+├── experiments/
+│   ├── run_experiments.c      # Main file for experiments
+│   ├── antimirroir.c/.h       # Your custom strategy implementation
+│   ├── aggressive.c/.h        # Baseline strategy
+│   ├── results_exp1.csv       # Output of Experiment 1
+│   ├── results_exp2.csv       # Output of Experiment 2
 
-- **run_experiments.c**: The main file that simulates multiple games by varying the number of rounds and recording the results.
-- **antimirroir.c / antimirroir.h**: Implementation of the antimirror method.
-- **aggressive.c / aggressive.h**: Implementation of the aggressive strategy used for the opposing team.
-- **README.md**: This documentation file.
+## 🧩 Description of Experiments
 
-## Compilation
+### ✅ Experiment 1: 1v1 Duel
+- One player uses `antimirroir`, one uses `aggressive`.
+- Each gets a hand of 4 cards from a balanced deck (10x `1`, 10x `2`).
+- Game is repeated for rounds = 3 to 20.
+- Outputs performance metrics: win rate, cards played, computation time.
 
-To compile the experiment files, use the provided Makefile. A target has been added to build the experiments executable.
+### ✅ Experiment 2: 2v2 Team Battle
+- Two `antimirroir` players vs. two `aggressive` players.
+- Each gets 4 cards (total deck = 20 cards: 10x `1`, 10x `2`).
+- Each round, all 4 players play one card (2 duels per round).
+- Again repeated for rounds = 3 to 20.
+- Same performance metrics are collected.
 
-To compile, run:
-```bash
-make bin/experiments
-```
-This command will generate the `experiments` executable in the `bin` directory.
+## ⚙️ Compilation
 
-## Execution
+Make sure you're in the root of the project (where the `Makefile` is), then run:
 
-To run the experiments and output the results in CSV format, execute:
-```bash
-./bin/experiments > results.csv
-```
+    make bin/experiments
 
-Each line in the generated CSV file will contain:
-- The number of rounds (game length)
-- The run number (iteration)
-- A win indicator for the antimirror method (1 = win, 0 = loss)
-- The total computation time (in milliseconds) for the antimirror decisions
+This will generate the executable in:
 
-## Results Analysis
+    bin/experiments
 
-You can use the data in `results.csv` to:
-- Create graphs or tables showing the win rate of the antimirror team as a function of the number of rounds.
-- Analyze the average computation time of the antimirror method's decisions.
+## 🚀 Running the Experiments
 
-This analysis will serve as the basis for your experiment report (`experience.pdf`), where you will detail:
-- The experimental methodology
-- The input parameters used
-- The obtained results
+From the root of the project, simply run:
 
-## Additional Notes
+    ./bin/experiments
 
-- The experiments simulate games between two teams, where team 0 uses the antimirror method and team 1 uses the aggressive strategy.
-- Parameters (such as the number of rounds and the number of cards) are defined in the code and can be modified to explore different scenarios.
-- The random seed is initialized with `srand(time(NULL))` to ensure variability in the results.
+This will generate two result files in CSV format:
+
+- results_exp1.csv — for Experiment 1  
+- results_exp2.csv — for Experiment 2
+
+Each file contains columns:
+
+    rounds,run,antimirroir_win,total_time_ms,cards_played
+
+## 📈 Visualization
+
+You can use the R script provided (`graph_generator_TD2.R`) to generate a figure summarizing the results:
+
+This will generate exp_res_plot.png with 6 plots comparing both experiments.
+
+## 📎 Note
+
+- You **do not need to modify any game logic or external headers**.
+- All experiments are self-contained and reproducible(even though the csv files may vary a bit, especially the total_time_ms variable)
+- See `experience.pdf` for full analysis of the results.
