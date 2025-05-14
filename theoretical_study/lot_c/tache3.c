@@ -15,7 +15,11 @@ int* distrib(int* pioche) {
 	int* valeurs = malloc(2 * sizeof(int));
 
 	i1 = rand() % 6;
+	// valeurs[0] = pioche[i1];
+	
 	i2 = rand() % 5;
+	// if (i1 == i2) i2++;
+	// valeurs[1] = pioche[i2];
 
 	if (i1 <= i2) {
 		i2 += 1;

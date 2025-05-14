@@ -1,36 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include "etude-empirique-de-la-main-de-J1.h"
+#include "tache3.h"
 #include "tache6.h"
-
-
-
-int* distrib2(int* pioche) {
-	/**
-	 * Implémentation :
-	 * On choisit un nombre i1 entre 1 et 6 puis i2' entre 1 et 5
-	 * (entre 0 et 5 puis entre 0 et 4 pour des indices)
-	 * si i1 <= i2 on considère l'indice i2 = i2' + 1, sinon on garde i2', càd i2 = i2'
-	 */
-	
-	int i1, i2;
-	int* valeurs = malloc(2 * sizeof(int));
-
-	i1 = rand() % 4;
-	i2 = rand() % 3;
-
-	if (i1 <= i2) {
-		i2 += 1;
-		valeurs[0] = pioche[i1];
-		valeurs[1] = pioche[i2];
-	} else {
-		valeurs[0] = pioche[i2];
-		valeurs[1] = pioche[i1];
-	}
-
-	return valeurs;
-}
 
 
 int* main_J2(int i,int j){
@@ -50,7 +22,7 @@ int* main_J2(int i,int j){
             nouvelle_pioche[k++]=pioche[a];
         }
     }
-    return distrib2(nouvelle_pioche);
+    return distrib(nouvelle_pioche);
 }
 
 
