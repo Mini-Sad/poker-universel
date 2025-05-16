@@ -11,11 +11,6 @@
 #define NB_ROUND 3
 
 
-void mix_cards(card *deck, int mix);
-
-void swap(card *a, card *b);
-
-
 int main() {
 	srand(time(NULL)); // Initialisation de la graine pour le mélange
 
@@ -52,15 +47,21 @@ int main() {
 	}
 	display_message("Cards created");
 
-	// Distribution des cartes
+	// Génération d'un mélange avec l'algorithme de Fisher-Yates
+	for (int card_index = NB_CARD-1; card_index > 0; card_index--) {
+		int swap_index = rand()%card_index;
+		current_card = deck[card_index];
+		deck[card_index] = deck[swap_index];
+		deck[swap_index] = current_card;
+	}
 
-	mix_cards(deck, 3); // nombre de mélange modifiable, ici 3
+	// Distribution des cartes
 	for (int card_index = 0; card_index < NB_CARD; card_index++) {
 		current_player = get_player(gameboard, card_index%2, (card_index/2)%2); // comptage binaire jusqu'à 4 pour distribuer les cartes
 		add_card_to_hand(current_player, deck[card_index]);
 	}
 	display_message("Cards distiributed");
-
+	free(deck);
 
 
 	// Boucle de jeu
@@ -81,7 +82,7 @@ int main() {
 			current_player = get_player_by_id(player_index);
 			bet = ask_gamble(current_player);
 			
-			while (bet != 1 && bet != -1) {
+			while (bet == 0) {
 				display_message("Invalid bet! You can only bet >0 for \"Victoire\" or <0 for \" Défaite\"!");
 				bet = ask_gamble(current_player);
 			}
@@ -109,7 +110,7 @@ int main() {
 			current_player = get_player_by_id(player_index);
 			bet = ask_gamble(current_player);
 			
-			while (bet != 1 && bet != -1) {
+			while (bet == 0) {
 				display_message("Invalid bet! You can only bet >0 for \"Victoire\" or <0 for \" Défaite\"!");
 				bet = ask_gamble(current_player);
 			}
@@ -181,40 +182,23 @@ int main() {
 			}
 		}
 	}
+	
+	display_end_game(gameboard);
 
 	// Libération de la mémoire
 
-	display_end_game(gameboard);
+	for (int card_index = 0; card_index < NB_CARD; card_index++) {
+		current_card = get_card_by_id(card_index);
+		free_card(current_card);
+	}
 
-	for (int i = 0; i < NB_CARD; i++) free_card(deck[i]);
-	free(deck);
-
-
-	for (int i = 0; i < (NB_PLAYER_IN_TEAM*NB_TEAM); i++) {
-		current_player = get_player(gameboard, (i/2)%2, i%2); // comptage binaire jusqu'à 4 pour itérer sur les player
+	for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
+		current_player = get_player_by_id(player_index);
 		free_player(current_player);
 	}
+
 	free_board(gameboard);
 
 	return 0;
 }
 
-
-/**
- * Shuffles a deck of cards
- */
-void mix_cards(card *deck, int mix) {
-	int swap_index;
-	for (int nb_mix = 0; nb_mix < mix; nb_mix++) {
-		for (int card_index = NB_CARD-1; card_index > 0; card_index--) {
-			swap_index = rand()%card_index;
-			swap(&(deck[card_index]), &(deck[swap_index]));
-		}
-	}
-}
-
-void swap(card *a, card *b) {
-	card tmp = *a;
-	*a = *b;
-	*b = tmp;
-}
