@@ -5,20 +5,19 @@
 #include <time.h>
 
 #include "../lot_c/tache6.h"
-#include <stdio.h>
 
 /**
  * Implémenter deux fonctions E_G1_J1_mixte(i,j,p_1,q_1)
  * et E_G1_J2_mixte(i,j,p_1,q_1) retournant l'espérance
  * empirique des gains des deux joueuses après la première
- * manche, telles que calculées en tâche F.5.
+ * manche.
  */
 double E_G1_J1_mixte(int i, int j, double p_1, double q_1) {
-    int n = 100000; // nombre de simulation
+    int n = 100000;     // nombre de simulation
     double E = 0;
-    int J1[2] = {i, j};
-    int* J2;
-    double r;
+    int J1[2] = {i, j}; // main de J1
+    int* J2;            // main de J2
+    double r; // random number
     int pari_J1, pari_J2;
 
     for (int k = 0; k < n; k++) {
@@ -26,11 +25,11 @@ double E_G1_J1_mixte(int i, int j, double p_1, double q_1) {
 
         r = (double)rand()/RAND_MAX;
 
+        // un pari égal à 1 correspond à parier victoire et 0 correspond à défaite
         pari_J1 = r < p_1 ? 1 : 0;
         pari_J2 = r < q_1 ? 1 : 0;
 
         if (pari_J1 == 1 && J1[pari_J1] > J2[pari_J2]) E++;
-        if (pari_J1 == 1 && J1[pari_J1] <= J2[pari_J2]) printf("%d %d %d\n", J1[pari_J1], J2[0], J2[1]);
         if (pari_J1 == 0 && J1[pari_J1] < J2[pari_J2]) E++;
         
         free(J2);
@@ -42,9 +41,9 @@ double E_G1_J1_mixte(int i, int j, double p_1, double q_1) {
 double E_G1_J2_mixte(int i, int j, double p_1, double q_1) {
     int n = 100000; // nombre de simulation
     double E = 0;
-    int J1[2] = {i, j};
-    int* J2;
-    double r;
+    int J1[2] = {i, j}; // main de J1
+    int* J2;            // main de J2
+    double r; // random number
     int pari_J1, pari_J2;
 
     for (int k = 0; k < n; k++) {
@@ -52,6 +51,7 @@ double E_G1_J2_mixte(int i, int j, double p_1, double q_1) {
 
         r = (double)rand()/RAND_MAX;
 
+        // un pari = 1 correspond à parier victoire et pari = 0 correspond à défaite
         pari_J1 = r < p_1 ? 1 : 0;
         pari_J2 = r < q_1 ? 1 : 0;
 
@@ -71,7 +71,23 @@ double E_G1_J2_mixte(int i, int j, double p_1, double q_1) {
  * E_G1_J1_mixte(i,j,p_1,q_1) par rapport à p_1.
  */
 double best_reponse_J1(int i, int j, double q_1) {
-    return i*j*q_1;
+    int n = 1000; // précision de l'estimation p_1
+    double p_best = 0;
+    double E_best = 0;
+    double p;
+    double E;
+
+    for (int k = 0; k <= n; k++) {
+        p = (double) k/n;
+        E = E_G1_J1_mixte(i, j, p, q_1);
+
+        if (E > E_best) {
+            E_best = E;
+            p_best = p;
+        }
+    }
+
+    return p_best;
 }
 
 /**
@@ -81,7 +97,22 @@ double best_reponse_J1(int i, int j, double q_1) {
  * E_G1_J2_mixte(i,j,p_1,q_1) par rapport à q_1.
  */
 double best_reponse_J2(int i, int j, double p_1) {
-    return i*j*p_1;
+    int n = 1000; // précision de l'estimation de q_1
+    double q_best = 0;
+    double E_best = 0;
+    double E;
+
+    for (int q = 0; q <= n; q++) {
+        E = E_G1_J2_mixte(i, j, p_1, q);
+
+        if (E > E_best) {
+            E_best = E;
+            q_best = (double) q;
+        }
+    }
+
+    q_best /= n;
+    return q_best;
 }
 
 /**
@@ -95,11 +126,11 @@ double best_reponse_J2(int i, int j, double p_1) {
  * comme la meilleure réponse à p_1(k+1).
  */
 double* Nash(int i, int j) {
-    int n = 100000; // nombre d'ajustement des stratégies
+    int n = 1; // nombre d'ajustement des stratégies
     
     // stratégies initiales arbitraires
     double* stratégie = malloc(2*sizeof(int)); // index 0: p_1, index 1: q_1
-    stratégie[0] = stratégie[1] = 0;
+    stratégie[0] = stratégie[1] = 0.5; // stratégie initiale arbitraire
 
     for (int k = 0; k < n; k++) {
         stratégie[0] = best_reponse_J1(i, j, stratégie[1]);
@@ -115,11 +146,24 @@ int main() {
     srand(time(NULL));
 
     double esperence;
+    double strat_opti;
+    double* equilibre_nash;
     
     esperence = E_G1_J1_mixte(2, 3, 1, 0);
     printf("esperence gain de J1 = %f\n", esperence);
 
     esperence = E_G1_J2_mixte(2, 3, 1, 0);
     printf("esperence gain de J2 = %f\n", esperence);
+
+
+    strat_opti = best_reponse_J1(2, 3, 0);
+    printf("stratégie optimale de J1 si q_1 = 0 : %f\n", strat_opti);
+    
+    strat_opti = best_reponse_J2(2, 3, 1);
+    printf("stratégie optimale de J2 si p_1 = 1 : %f\n", strat_opti);
+    
+
+    equilibre_nash = Nash(2, 3);
+    printf("équilibre de Nash avec main de J1 = (2, 3) : p_1 = %f, q_1 = %f\n", equilibre_nash[0], equilibre_nash[1]);
     return 0;
 }

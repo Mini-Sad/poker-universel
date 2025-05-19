@@ -6,7 +6,7 @@
 /**
  * simule une distribution de 2 cartes de la pioche
  */
-int* distrib(int* pioche);
+int* distrib(int* pioche, int taille);
 
 
 /**

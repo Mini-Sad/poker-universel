@@ -3,39 +3,37 @@
 #include <stdlib.h>
 #include "tache3.h"
 
-int* distrib(int* pioche) {
-	/**
-	 * Implémentation :
-	 * On choisit un nombre i1 entre 1 et 6 puis i2' entre 1 et 5
-	 * (entre 0 et 5 puis entre 0 et 4 pour des indices)
-	 * si i1 <= i2 on considère l'indice i2 = i2' + 1, sinon on garde i2', càd i2 = i2'
-	 */
-	
-	int i1, i2;
+/**
+ * Implémentation :
+ * On choisit un nombre i1 entre 1 et 6 puis i2' entre 1 et 5
+ * (entre 0 et 5 puis entre 0 et 4 pour des indices)
+ * si i1 <= i2 on considère l'indice i2 = i2' + 1, sinon on garde i2', càd i2 = i2'
+ */
+int* distrib(int* pioche, int taille) {	
 	int* valeurs = malloc(2 * sizeof(int));
+	int i1, i2;
 
-	i1 = rand() % 6;
-	// valeurs[0] = pioche[i1];
+	i1 = rand() % taille;
+	valeurs[0] = pioche[i1];
 	
-	i2 = rand() % 5;
-	// if (i1 == i2) i2++;
-	// valeurs[1] = pioche[i2];
-
-	if (i1 <= i2) {
-		i2 += 1;
-		valeurs[0] = pioche[i1];
-		valeurs[1] = pioche[i2];
-	} else {
-		valeurs[0] = pioche[i2];
-		valeurs[1] = pioche[i1];
-	}
+	i2 = rand() % (taille-1);
+	if (i1 == i2) i2++;
+	valeurs[1] = pioche[i2];
 
 	return valeurs;
 }
 
 int* main_J1() {
 	int pioche[6] = {1, 1, 2, 2, 3, 3};
-	return distrib(pioche);
+	int* main = distrib(pioche, 6);
+
+	if (main[0] > main[1]) {
+		int tmp = main[0];
+		main[0] = main[1];
+		main[1] = tmp;
+	}
+
+	return main;
 }
 
 
@@ -128,8 +126,10 @@ double* P_approx_1(int n) {
 // int main() {
 // 	srand(time(NULL));
 
-// 	int* main1 = main_J1();
-// 	print_intlist(main1, 2);
+// 	for (int i = 0; i < 100; i++) {
+// 		int* main1 = main_J1();
+// 		print_intlist(main1, 2);
+// 	}
 
 // 	double proportion = P_approx_1_main(1, 2, 1000000);
 // 	printf("%f\n", proportion);

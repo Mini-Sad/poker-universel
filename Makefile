@@ -8,10 +8,11 @@ OBJDIR = obj
 DIRC = $(DIR)/lot_c
 DIRF = $(DIR)/lot_f
 
-all: $(BINDIR)/tache3 $(BINDIR)/tache6 $(BINDIR)/tache9 $(BINDIR)/tache10 $(BINDIR)/tache11
+all: $(BINDIR)/tache3 $(BINDIR)/tache6 $(BINDIR)/tache9 $(BINDIR)/tache10 $(BINDIR)/tache11 $(BINDIR)/tache_f8
 
 clean:
-	rm *.o
+	rm $(BINDIR)/*
+	rm $(OBJDIR)/*.o
 
 # Ajouter les dépendances qui manquent et modifier les noms des fichiers indiqués par tmp- 
 
