@@ -130,7 +130,8 @@ double* Nash(int i, int j) {
     
     // stratégies initiales arbitraires
     double* stratégie = malloc(2*sizeof(int)); // index 0: p_1, index 1: q_1
-    stratégie[0] = stratégie[1] = 0.5; // stratégie initiale arbitraire
+    stratégie[0] = 0.3;
+    stratégie[1] = 0.7;
 
     for (int k = 0; k < n; k++) {
         stratégie[0] = best_reponse_J1(i, j, stratégie[1]);
@@ -167,3 +168,11 @@ int main() {
     printf("équilibre de Nash avec main de J1 = (2, 3) : p_1 = %f, q_1 = %f\n", equilibre_nash[0], equilibre_nash[1]);
     return 0;
 }
+
+
+/**
+ * Après avoir testé la fonction Nash(int, int) en modifiant les stratégies initiales des joueuses,
+ * l'équilibre de Nash semble toujours être atteint en une boucle for, ce qui est cohérent avec ce
+ * qui a été trouvé à la tâche F.6 car les stratégies optimales des joueuses ne dépendent pas de la
+ * stratégie de la joueuse adverse.
+ */

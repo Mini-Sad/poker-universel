@@ -93,15 +93,7 @@ On a une fonction affine en $q_1$ avec un coefficient directeur négatif donc l'
 
 ### 3. Déterminons s'il existe un couple $(p_1^*, q_1^*)$ tel que $p_1^*$ soit la meilleure réponse de J1 si J2 joue la stratégie $q_1^*$, et tel que $q_1^*$ soit la meilleure réponse de J2 si J1 joue la stratégie $p_1^*$.
 
-La stratégie trouvée précédement pour J1 ne dépend pas de la stratégie de J2 et de même, la stratégie de J2 ne dépend de celle de J1. Ainsi, le couple trouvé précédement est le couple recherché. L'équilibre de Nash est : 
+La stratégie $p_1$ trouvée précédement pour J1 ne dépend pas de la stratégie de J2 et de même, la stratégie $q_1$ de J2 ne dépend de celle de J1. Ainsi, le couple trouvé précédement est le couple recherché. L'équilibre de Nash est : 
 $$
     (p_1^*, q_1^*) = (1, 0)
 $$
-
-Remarque: Dans ce cas, les espérences de gain des joueuses sont :
-$$
-    E[G^1_1] = \frac{1}{2} \times 0 + (1 - 0) 1 = 1 \\
-    E[G^2_1] = -0 \cdot \frac{1}{3} (1 + 2 \cdot 1) + \frac{1}{6} (5 + 1) = 1
-$$
-
-Les espérances de gain des deux joueuses sont égales, ce qui correspond au fait que les stratégies choisies sont optimales contre la stratégie de l'autre joueuse.
