@@ -9,7 +9,7 @@ typedef struct card* card;
 
 typedef enum{
     RED,
-    BLACK,
+    BLACK
 }color;
 
 /**
