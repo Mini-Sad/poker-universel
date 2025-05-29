@@ -19,6 +19,7 @@
 typedef struct {
     double antimirroir_time_ms;         // Total time taken by antimirroir decision calls (in milliseconds)
     int antimirroir_win;                // 1 if antimirroir team won the game, 0 otherwise
+    int aggressive_win;                 // 1 if aggressiv**************
     int cards_played_by_antimirroir;    // Number of cards played by antimirroir-controlled players
 } GameResult;
 
@@ -179,6 +180,7 @@ GameResult simulate_game(int nb_rounds) {
 
     // Determine overall winner based on number of rounds won
     int antimirroir_win = (team0_correct_bets > team1_correct_bets) ? 1 : 0;
+    int aggressive_win = (team1_correct_bets > team0_correct_bets) ? 1 : 0;
 
     // Clean up
     free_board(gameboard);
@@ -187,6 +189,7 @@ GameResult simulate_game(int nb_rounds) {
     GameResult result;
     result.antimirroir_time_ms = total_time_ms;
     result.antimirroir_win = antimirroir_win;
+    result.aggressive_win = aggressive_win;
     result.cards_played_by_antimirroir = antimirroir_card_count;
     return result;
 }
@@ -211,37 +214,41 @@ GameResult simulate_game_2(int nb_rounds) {
     }
 
     // --- Deck creation and distribution ---
-    card* deck = malloc(sizeof(card) * TOTAL_CARDS);
+    int hand_size = 2*nb_rounds;
+    int total_cards = 2*2*hand_size;
+    card* deck = malloc(sizeof(card) * total_cards);
+
 
     // Fill half of the deck with cards of value 1
-    for (int i = 0; i < TOTAL_CARDS / 2; i++) {
+    for (int i = 0; i < total_cards / 2; i++) {
         deck[i] = create_card();
         set_value(deck[i], 1);
     }
 
     // Fill the other half with cards of value 2
-    for (int i = TOTAL_CARDS / 2; i < TOTAL_CARDS; i++) {
+    for (int i = total_cards / 2; i < total_cards; i++) {
         deck[i] = create_card();
         set_value(deck[i], 2);
     }
 
     // Shuffle the full deck randomly
-    shuffle(deck, TOTAL_CARDS);
+    shuffle(deck, total_cards);
 
     // Distribute the cards:
     // - First half to antimirroir players
     // - Second half to aggressive players
     for (int i = 0; i < NB_PLAYERS_PER_TEAM; i++) {
-        for (int j = 0; j < HAND_SIZE; j++) {
-            add_card_to_hand(antimirroir_players[i], deck[i * HAND_SIZE + j]);
-            add_card_to_hand(aggressive_players[i], deck[(NB_PLAYERS_PER_TEAM + i) * HAND_SIZE + j]);
+        for (int j = 0; j < hand_size; j++) {
+            add_card_to_hand(antimirroir_players[i], deck[i * hand_size + j]);
+            add_card_to_hand(aggressive_players[i], deck[(NB_PLAYERS_PER_TEAM + i) * hand_size + j]);
         }
     }
 
     free(deck); // Deck can be freed after distribution
 
     // --- Simulate game rounds ---
-    int team0_round_wins = 0;
+    int team0_correct_bets = 0;
+    int team1_correct_bets = 0;
     double total_time_ms = 0;
     int antimirroir_card_count = 0;
 
@@ -250,47 +257,120 @@ GameResult simulate_game_2(int nb_rounds) {
         for (int i = 0; i < NB_PLAYERS_PER_TEAM; i++) {
             // Time the decision of the antimirroir strategy
             clock_t start = clock();
-            int antimirroir_card_index = antimirroir(gameboard, 3, antimirroir_players[i], 1);
+            int bet = antimirroir(gameboard, 0, antimirroir_player, 1);
+            // int antimirroir_card_index = antimirroir(gameboard, 3, antimirroir_players[i], 1);
             clock_t end = clock();
             total_time_ms += ((double)(end - start)) / CLOCKS_PER_SEC * 1000;
+            set_slate(antimirroir_players[i], bet);
+            printf("antimirroir bet %d: %d\n", i + 1, bet);
 
-            // Get decision from aggressive strategy
-            int aggressive_card_index = aggressive(aggressive_players[i], 2);
+            // aggressive player's bet
+            bet = aggressive(aggressive_players[i], 0);
+            printf("aggressive bet %d: %d\n", i + 1, bet);
+            set_slate(aggressive_players[i], bet);
+        }
 
-            // Validate card indexes before proceeding
-            if (antimirroir_card_index < 0 || antimirroir_card_index >= get_size_of_hand(antimirroir_players[i])) continue;
-            if (aggressive_card_index < 0 || aggressive_card_index >= get_size_of_hand(aggressive_players[i])) continue;
+        // Time the decision of the antimirroir strategy for the second bet
+        for (int i = 0; i < NB_PLAYERS_PER_TEAM; i++) {
+            clock_t start = clock();
+            int bet = antimirroir(gameboard, 1, antimirroir_players[i], 1);
+            clock_t end = clock();
+            total_time_ms += ((double)(end - start)) / CLOCKS_PER_SEC * 1000;  
+            set_slate(antimirroir_players[i], bet);
+            printf("antimirroir bet %d: %d\n", i + 1, bet);
+            // aggressive player's second bet
+            bet = aggressive(aggressive_players[i], 0);
+            printf("aggressive bet %d: %d\n", i + 1, bet);
+            set_slate(aggressive_players[i], bet);
+        }
 
-            // Retrieve and play selected cards
-            card antimirroir_card = get_card_in_hand(antimirroir_players[i], antimirroir_card_index);
-            card aggressive_card = get_card_in_hand(aggressive_players[i], aggressive_card_index);
+        
+        // Time the decision of the antimirroir strategy for the number of cards to play
+        // and the aggressive strategy
+        for (int i = 0; i < NB_PLAYERS_PER_TEAM; i++) {
+            clock_t start = clock();
+            int card_amount_antimirroir = antimirroir(gameboard, 2, antimirroir_players[i], 1);
+            clock_t end = clock();
+            total_time_ms += ((double)(end - start)) / CLOCKS_PER_SEC * 1000;
+            printf("antimirroir nb card %d: %d\n", i + 1, card_amount_antimirroir);
 
-            remove_card_from_hand(antimirroir_players[i], antimirroir_card);
-            play_card(antimirroir_players[i], antimirroir_card);
-            antimirroir_card_count++;
+            // aggressive player's number of cards to play
+            int card_amount_aggressive = aggressive(aggressive_players[i], 1);
+            printf("aggressive nb card %d: %d\n", i + 1, card_amount_aggressive);
 
-            remove_card_from_hand(aggressive_players[i], aggressive_card);
-            play_card(aggressive_players[i], aggressive_card);
+            // Time the antimirroir strategy's decision for each card to play
+            for (int j = 0; j < card_amount_antimirroir; j++) {
+                clock_t start = clock();
+                int card_index = antimirroir(gameboard, 3, antimirroir_players[i], j);
+                clock_t end = clock();
+                total_time_ms += ((double)(end - start)) / CLOCKS_PER_SEC * 1000;
 
-            // Compare the card values
-            int score_antimirroir = get_value(antimirroir_card);
-            int score_aggressive = get_value(aggressive_card);
+                card curr_card = get_card_in_hand(antimirroir_players[i], card_index);
+                remove_card_from_hand(antimirroir_players[i], curr_card);
+                play_card(antimirroir_players[i], curr_card);
+                printf("antimirroir card %d: %d, value: %d\n", i + 1, get_card_id(curr_card), get_value(curr_card));
+            }
 
-            if (score_antimirroir > score_aggressive) {
-                team0_round_wins++;
+            // Aggressive player strategy's decision for each card to play
+            for (int j = 0; j < card_amount_aggressive; j++) {
+                int card_index = aggressive(aggressive_players[i], 2);
+                card curr_card = get_card_in_hand(aggressive_players[i], card_index);
+                remove_card_from_hand(aggressive_players[i], curr_card);
+                play_card(aggressive_players[i], curr_card);
+                printf("aggressive card %d: %d, value: %d\n", i + 1, get_card_id(curr_card), get_value(curr_card));
             }
         }
-    }
+        // --- Determine the winner of the round ---
+        int points = 0; // Points for team 0 (antimirroir) minus points for team 1 (aggressive)
+        for (int i = 0; i < NB_PLAYERS_PER_TEAM; i++) {
+            // Calculate points for antimirroir players
+            int card_count = get_number_of_played_cards(antimirroir_players[i]);
+            for (int j = 0; j < card_count; j++) {
+                card curr_card = get_played_card(antimirroir_players[i], j);
+                points += get_value(curr_card);
+                remove_card_from_hand(antimirroir_players[i], curr_card);
+            }
 
-    // Determine if team 0 won the majority of duels
-    int antimirroir_win = (team0_round_wins > (nb_rounds * NB_PLAYERS_PER_TEAM) / 2) ? 1 : 0;
+            // Calculate points for aggressive players
+            card_count = get_number_of_played_cards(aggressive_players[i]);
+            for (int j = 0; j < card_count; j++) {
+                card curr_card = get_played_card(aggressive_players[i], j);
+                points -= get_value(curr_card);
+                remove_card_from_hand(aggressive_players[i], curr_card);
+            }
 
-    free_board(gameboard); // Clean up
+            printf("points after player %d: %d\n", i + 1, points);
+        }
+        printf("total points: %d\n", points);
+        // Incrementing the number of round wins for team 0
+        if (points == 0) continue; // No points, no winner
 
-    // Return performance data
+        for(int i = 0; i < NB_PLAYERS_PER_TEAM; i++) {
+            int bet = get_slate(antimirroir_players[i]);
+            if (bet == -1 && points < 0) team0_correct_bets++; // antimirroir player won and bet on win
+            if (bet == 1 && points > 0) team0_correct_bets++; // antimirroir player lost and bet on lose
+
+            bet = get_slate(aggressive_players[i]);
+            if (bet == -1 && points > 0) team1_correct_bets++; // aggressive player won and bet on win
+            if (bet == 1 && points < 0) team1_correct_bets++; // aggressive player lost and bet on lose
+        }
+        printf("team 0 correct bets: %d, team 1 correct bets: %d\n", team0_correct_bets, team1_correct_bets);
+        // ----------------------
+            // --- End of round ---
+    } 
+    
+    // Determine the overall winner based on the number of rounds won
+    int antimirroir_round_wins = (team0_correct_bets > team1_correct_bets) ? 1 : 0;
+    int aggressive_round_wins = (team1_correct_bets > team0_correct_bets) ? 1 : 0;
+
+    // clean up
+    free_board(gameboard);
+
+    // return metrics for this simulation run
     GameResult result;
     result.antimirroir_time_ms = total_time_ms;
-    result.antimirroir_win = antimirroir_win;
+    result.antimirroir_win = antimirroir_round_wins;
+    result.aggressive_win = aggressive_round_wins;
     result.cards_played_by_antimirroir = antimirroir_card_count;
     return result;
 }
@@ -310,14 +390,14 @@ int main() {
     }
 
     // Write CSV header
-    fprintf(fp, "rounds, run, antimirroir_win, total_time_ms, cards_played\n");
+    fprintf(fp, "rounds, run, antimirroir_win, aggressive_win, total_time_ms, cards_played\n");
 
     // Run multiple simulations with different numbers of rounds
     for (int rounds = 3; rounds <= 20; rounds++) {
         for (int run = 0; run < NB_RUNS; run++) {
             GameResult res = simulate_game(rounds); // Simulate one game
-            fprintf(fp, "%6d, %3d, %15d, %12.2f, %12d\n",
-                    rounds, run, res.antimirroir_win,
+            fprintf(fp, "%6d, %3d, %15d, %14d, %12.2f, %12d\n",
+                    rounds, run, res.antimirroir_win, res.aggressive_win,
                     res.antimirroir_time_ms, res.cards_played_by_antimirroir);
         }
     }
