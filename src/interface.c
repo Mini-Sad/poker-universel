@@ -1,131 +1,196 @@
-#include <stdio.h>
-#include "../include/interface.h"
-#include "../include/board.h"
-#include "../include/player.h"
 #include "../include/card.h"
+#include "../include/player.h"
+#include "../include/board.h"
+#include "../include/interface.h"
 
-// Display the entire board's info
-void display_board(board gameboard) {
-    int num_teams = get_number_of_teams(gameboard);
+#include <stdlib.h>
+#include <stdio.h>
 
-    printf("\n======================================\n");
-    printf("       🃏 Current Board Status 🃏\n");
-    printf("======================================\n");
-    printf("Number of Teams: %d\n", num_teams);
 
-    // Iterate over teams
-    for (int team_id = 0; team_id < num_teams; team_id++) {
-        printf("\n🔷 Team %d\n", team_id);
-        printf("   Score: %d\n", get_score_of_team(gameboard, team_id));
-
-        // Iterate over players in each team
-        int num_players = get_number_of_players_in_team(gameboard, team_id);
-
-        for (int player_index = 0; player_index < num_players; player_index++) {
-            player joueuse = get_player(gameboard, team_id, player_index);
-
-            printf("\n   👤 Player ID: %d\n", get_player_id(joueuse));
-            printf("   💰 Bet: %d\n", get_slate(joueuse));
-            printf("   🃏 Cards in Hand (%d):\n", get_size_of_hand(joueuse));
-
-            for (int card_index = 0; card_index < get_size_of_hand(joueuse); card_index++) {
-                card carte = get_card_in_hand(joueuse, card_index);
-
-                printf("      ➤ Card ID: %d, Value: %d\n", get_card_id(carte), get_value(carte));
-            }
-        }
-    }
-
-    // Display out-of-game cards
-    int out_of_game_count = get_number_of_out_of_game_cards(gameboard);
-
-    printf("\n📦 Out Of Game Cards (%d):\n", out_of_game_count);
-    for (int i = 0; i < out_of_game_count; i++) {
-        card oog_card = get_out_of_game_card(gameboard, i);
-        printf("   ➤ Card ID: %d, Value: %d\n", get_card_id(oog_card), get_value(oog_card));
-    }
-    printf("======================================\n\n");
+void clear_input_buffer() {
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF);
 }
 
-// Ask a player how much to gamble (1 for Victoire, -1 for Défaite)
-int ask_gamble(player joueuse) {
-    int gamble_amount;
-
-    printf("\n💸 Player %d, what is your gamble?\n ", get_player_id(joueuse));
-
-    scanf("%d", &gamble_amount);
-    return gamble_amount;
+void clear_terminal() {
+    printf("\x1B[H\x1B[J");
 }
 
-/**
- * Ne marche pas comme voulu
- */
-// Ask a player how many cards they want to play (1 or 2 cards allowed)
-int ask_number_of_played_cards(player joueuse) {
-    int num_cards;
-    int hand_size = get_size_of_hand(joueuse);
-
-    // Display the cards the player chose to play
-
-    if (hand_size == 1){
-        printf("\n🃏 Player %d, You can only play one card \n ", get_player_id(joueuse));
-        num_cards = 1;
-        return num_cards;
-    }
-
-    /**
-     * this doesn't show all the cards
-     * player doesn't know what are their cards before choosing how many to play
-     */
-    printf("\n🃏 Player %d, These are your cards:\n", get_player_id(joueuse));
-    for (int i = 0; i < hand_size; i++) {
-        card chosen_card = get_card_in_hand(joueuse, i);
-        printf("   ➤ Card ID: %d, Value: %d\n", get_card_id(chosen_card), get_value(chosen_card));
-    }
-
-    printf("\n🃏 You have %d cards. How many do you want to play? \n", hand_size);
-    scanf("%d", &num_cards);
-
-    return num_cards;
+void wait_enter() {
+    printf("Press [Enter] to continue\n");
+    clear_input_buffer(); // to prevent current input to carry to the next input request
 }
 
-// Ask a player which card they want to play
-card ask_card(player joueuse) {
-    int card_index;
-    int hand_size = get_size_of_hand(joueuse);
+void print_cards(player joueuse) {
+    int card_count = get_size_of_hand(joueuse);
 
-    printf("\n🎴 Player %d, These are your cards:\n", get_player_id(joueuse));
-    for (int i = 0; i < hand_size; i++) {
-        card c = get_card_in_hand(joueuse, i);
-        printf("   [%d] Card ID: %d, Value: %d\n", i, get_card_id(c), get_value(c));
-    }
-    if (hand_size == 1){
-        printf("\n🃏 Player %d, You can only play one card \n ", get_player_id(joueuse));
-        card_index = 0;
+    if (card_count < 1) {
+        printf("Player %d: Cannot get any cards\n", get_player_id(joueuse));
     } else {
-        while (scanf("%d", &card_index) != 1 || card_index < 0 || card_index >= hand_size) {
-            printf("Invalid choice. Choose a card index between 0 and %d: ", hand_size - 1);
-            while (getchar() != '\n');  // Clear input buffer
+        printf("Player %d: Here are your cards:\n", get_player_id(joueuse));
+        for (int card_index = 0; card_index < card_count; card_index++) {
+            card tmp = get_card_in_hand(joueuse, card_index);
+            printf("   [%d] Value : %d, Card ID : %d\n", card_index, get_value(tmp), get_card_id(tmp));
         }
     }
 
-    card chosen_card = get_card_in_hand(joueuse, card_index);
-
-    // Display the chosen card
-    printf("\n🎴 You chose to play: Card ID: %d, Value: %d\n", get_card_id(chosen_card), get_value(chosen_card));
-
-    return chosen_card;
+    printf("\n");
 }
 
-// Display the endgame message along with the final board
+
+void display_board(board gameboard) {
+    int nb_team = get_number_of_teams(gameboard);
+    int nb_player = 0;
+    player current_player = NULL;
+    int bet = 0;
+    int nb_cards = 0;
+    card current_card = NULL;
+
+    for (int team_index = 0; team_index < nb_team; team_index++) {
+        nb_player = get_number_of_players_in_team(gameboard, team_index);
+        printf("Team %d: score %d\n", team_index, get_score_of_team(gameboard, team_index));
+        printf("%-10s%-10s%-10s%-50s\n", "Player", "Hand size", "Bet", "Played cards");
+        printf("--------------------------------------------------------------------------------\n");
+        
+        for (int player_index = 0; player_index < nb_player; player_index++) {
+            current_player = get_player(gameboard, team_index, player_index);
+            bet = get_slate(current_player);
+            printf("%-6s %-3d", "Player", get_player_id(current_player));
+
+            printf("%9d ", get_size_of_hand(current_player));
+
+            switch (bet) {
+            case 1:
+                printf("%-10s", "Win");
+                break;
+            case -1:
+                printf("%-10s", "Loss");
+                break;
+            default:
+                printf("%-10s", "None");
+            }
+
+            nb_cards = get_number_of_played_cards(current_player);
+            if (nb_cards == 0) {
+                printf("None");
+            } else {
+                for (int card_index = 0; card_index < nb_cards; card_index++) {
+                    current_card = get_card_in_hand(current_player, card_index);
+                    printf("ID: %2d Value: %1d", get_card_id(current_card), get_value(current_card));
+
+                    if (card_index < nb_cards-1) printf(", ");
+                }
+            }
+
+            printf("\n");
+        }
+
+        printf("--------------------------------------------------------------------------------\n\n");
+    }
+
+    wait_enter();
+    clear_terminal();
+}
+
+int ask_gamble(player joueuse) {
+    char buffer[16];
+    int gamble;
+
+    while (1) {
+        // Showing the player's card
+        print_cards(joueuse);
+        printf("How much do you want to bet?\n   > ");
+
+        if (fgets(buffer, sizeof(buffer), stdin)) {
+            if (sscanf(buffer, "%d", &gamble) == 1) { // try to parse the integer from the input
+                clear_terminal();
+                return gamble;
+            } else {
+                clear_terminal();
+                printf("[SYSTEM]: Invalid input, not an integer!\n");
+            }
+        } else { // in case fgets fails, clear the input buffer and prompt again
+            clear_input_buffer();
+        }
+    }
+}
+
+int ask_number_of_played_cards(player joueuse) {
+    char buffer[16];
+    int nb_cards;
+
+    while (1) {
+        // Showing the player's card
+        print_cards(joueuse);
+        printf("How many cards do you want to play?\n   > ");
+        
+        if (fgets(buffer, sizeof(buffer), stdin)) {
+            if (sscanf(buffer, "%d", &nb_cards) == 1) { // try to parse the integer from the input
+                clear_terminal();
+                return nb_cards;
+            } else {
+                clear_terminal();
+                printf("[SYSTEM]: Invalid input, not an integer!\n");
+            }
+        } else { // in case fgets fails, clear the input buffer and prompt again
+            clear_input_buffer();
+        }
+    }
+}
+
+card ask_card(player joueuse) {
+    char buffer[16];
+    int card_index;
+
+    while (1) {
+        // Showing the player's card
+        print_cards(joueuse);
+        printf("Which card do you want to play?\n   > ");
+
+        if (fgets(buffer, sizeof(buffer), stdin)) {
+            if (sscanf(buffer, "%d", &card_index) == 1) { // try to parse the integer from the input
+                clear_terminal();
+                return get_card_in_hand(joueuse, card_index);
+            } else {
+                clear_terminal();
+                printf("[SYSTEM]: Invalid input, not an integer!\n");
+            }
+        } else { // in case fgets fails, clear the input buffer and prompt again
+            clear_input_buffer();
+        }
+    }
+}
+
 void display_end_game(board gameboard) {
-    printf("\n======================================\n");
-    printf("          🎊 Game Over! 🎊\n");
-    printf("======================================\n");
-    display_board(gameboard);
+    int nb_teams = get_number_of_teams(gameboard);
+    int best_score = -1;
+    int best_team = -1;
+    int score;
+
+    printf("That's a wrap! Three rounds, countless decisions.\n");
+    printf("Let's have a look at the results!\n\n");
+    printf("Score:\n");
+
+    // Finding the result of the game
+    for (int team_index = 0; team_index < nb_teams; team_index++) {
+        score = get_score_of_team(gameboard, team_index);
+        printf("Team %d: %d\n", team_index, score);
+
+        if (best_score < score) {
+            best_score = score;
+            best_team = team_index;
+        } else if (best_score == score) {
+            best_team = -1;
+        }
+    }
+
+    if (best_team == -1) {
+        printf("\nIt's a tie! Both teams finished with %d points.\n", best_score);
+    } else {
+        printf("\nAfter an intense game, Team %d comes out on top with %d points! Congratulations!\n", best_team, best_score);
+    }
 }
 
-// Display a given message
-void display_message(char* msg) {
-    printf("\n📢 %s\n", msg);
+void display_message(char* str) {
+    printf("[NOTICE]: %-60s\n", str);
 }

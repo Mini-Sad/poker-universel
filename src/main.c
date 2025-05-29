@@ -67,6 +67,7 @@ int main() {
 	// Boucle de jeu
 
 	for (int round = 0; round < NB_ROUND; round++) {
+		display_board(gameboard);
 
 		// Initialisation des points des équipes
 
@@ -92,17 +93,7 @@ int main() {
 
 		// Affichage des paris
 
-		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
-			current_player = get_player_by_id(player_index);
-			bet = get_slate(current_player);
-
-			if (bet > 0) {
-				display_message("Joueuse a parié \"Défaite\".");
-			} else { /* bet < 0 */
-				display_message("Joueuse a parié \"Victoire\".");
-			}
-		}
-
+		display_board(gameboard);
 
 		// Deuxième pari des player
 
@@ -135,6 +126,8 @@ int main() {
 				play_card(current_player, current_card);
 			}
 		}
+
+		display_board(gameboard);
 
 		// Compte des points des cartes jouées et comparaison
 
