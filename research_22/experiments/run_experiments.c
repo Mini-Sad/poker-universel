@@ -184,6 +184,8 @@ GameResult simulate_game(int nb_rounds) {
 
     // Clean up
     free_board(gameboard);
+    free_player(antimirroir_player);
+    free_player(aggressive_player);
 
     // Return metrics for this simulation run
     GameResult result;
@@ -257,7 +259,7 @@ GameResult simulate_game_2(int nb_rounds) {
         for (int i = 0; i < NB_PLAYERS_PER_TEAM; i++) {
             // Time the decision of the antimirroir strategy
             clock_t start = clock();
-            int bet = antimirroir(gameboard, 0, antimirroir_player, 1);
+            int bet = antimirroir(gameboard, 0, antimirroir_players[i], 1);
             // int antimirroir_card_index = antimirroir(gameboard, 3, antimirroir_players[i], 1);
             clock_t end = clock();
             total_time_ms += ((double)(end - start)) / CLOCKS_PER_SEC * 1000;
@@ -365,6 +367,10 @@ GameResult simulate_game_2(int nb_rounds) {
 
     // clean up
     free_board(gameboard);
+    for (int i = 0; i < NB_PLAYERS_PER_TEAM; i++) {
+        free_player(antimirroir_players[i]);
+        free_player(aggressive_players[i]);
+    }
 
     // return metrics for this simulation run
     GameResult result;
@@ -405,32 +411,32 @@ int main() {
     fclose(fp); // Close file for Experiment 1
     printf("Results written to results_exp1.csv\n");
 
-    // // --- EXPERIMENT 2 ---
+    // --- EXPERIMENT 2 ---
 
-    // srand(time(NULL)); // Re-seed
+    srand(time(NULL)); // Re-seed
 
-    // // Open CSV file for writing Experiment 2 results
-    // FILE *fp2 = fopen("results_exp2.csv", "w");
-    // if (!fp2) {
-    //     perror("Failed to open results_exp2.csv");
-    //     return 1;
-    // }
+    // Open CSV file for writing Experiment 2 results
+    FILE *fp2 = fopen("results_exp2.csv", "w");
+    if (!fp2) {
+        perror("Failed to open results_exp2.csv");
+        return 1;
+    }
 
-    // // Write CSV header
-    // fprintf(fp2, "rounds,run,antimirroir_win,total_time_ms,cards_played\n");
+    // Write CSV header
+    fprintf(fp2, "rounds, run, antimirroir_win, aggressive_win, total_time_ms, cards_played\n");
 
-    // // Run simulations for the second experiment (2 players per team)
-    // for (int rounds = 3; rounds <= 20; rounds++) {
-    //     for (int run = 0; run < NB_RUNS; run++) {
-    //         GameResult res = simulate_game_2(rounds); // Simulate one game with teams of 2
-    //         fprintf(fp2, "%d,%d,%d,%.2f,%d\n",
-    //                 rounds, run, res.antimirroir_win,
-    //                 res.antimirroir_time_ms, res.cards_played_by_antimirroir);
-    //     }
-    // }
+    // Run simulations for the second experiment (2 players per team)
+    for (int rounds = 3; rounds <= 20; rounds++) {
+        for (int run = 0; run < NB_RUNS; run++) {
+            GameResult res = simulate_game_2(rounds); // Simulate one game
+            fprintf(fp2, "%6d, %3d, %15d, %14d, %12.2f, %12d\n",
+                    rounds, run, res.antimirroir_win, res.aggressive_win,
+                    res.antimirroir_time_ms, res.cards_played_by_antimirroir);
+        }
+    }
 
-    // fclose(fp2); // Close file for Experiment 2
-    // printf("Results written to results_exp2.csv\n");
+    fclose(fp2); // Close file for Experiment 2
+    printf("Results written to results_exp2.csv\n");
 
     return 0; // Exit successfully
 }
