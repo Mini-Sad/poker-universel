@@ -11,6 +11,7 @@ research_22/
 │   ├── aggressive.c/.h        # Baseline strategy
 │   ├── results_exp1.csv       # Output of Experiment 1
 │   ├── results_exp2.csv       # Output of Experiment 2
+│   ├── results_exp3.csv       # Output of Experiment 3
 
 ## 🧩 Description of Experiments
 
