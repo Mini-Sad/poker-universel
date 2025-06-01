@@ -6,7 +6,7 @@
 #include <time.h>
 
 #define NB_TEAM 2
-#define NB_PLAYER_IN_TEAM 2
+#define NB_PLAYER_IN_TEAM 1
 #define NB_CARD 20
 #define NB_ROUND 3
 
@@ -15,7 +15,6 @@ int main() {
 	srand(time(NULL)); // Initialisation de la graine pour le mélange
 
 	// Déclaration des variables
-
 	board gameboard = create_board();
 	card *deck = malloc(NB_CARD * sizeof(card));
 	player *players = malloc(NB_TEAM * NB_PLAYER_IN_TEAM * sizeof(player));
@@ -23,29 +22,25 @@ int main() {
 
 	card current_card; // to handle a card
 	player current_player; // to handle a player
-	int bet, nb_cards, best_team, score;
+	int bet, nb_cards, best_team, tokens;
 
 
 	// Initialisation des équipes
-
-	for (int i = 0; i < NB_TEAM; i++) {
+	for (int team_index = 0; team_index < NB_TEAM; team_index++) {
 		add_team(gameboard);
+		set_score_of_team(gameboard, team_index, 20*NB_PLAYER_IN_TEAM);
 	}
-	display_message("Teams created");
 
 	for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
 		players[player_index] = create_player();
 		add_player_to_team(gameboard, player_index%2, players[player_index]); // les joueuses avec i pair sont ensemble
 	}
-	display_message("Players added");
 
 	// Initialisation des cartes
-
 	for (int card_index = 0; card_index < NB_CARD; card_index++) {
 		deck[card_index] = create_card();
 		set_value(deck[card_index], (card_index%5)+1); // la valeur (card_index%5)+1 boucle de 1 à 5, 4 fois
 	}
-	display_message("Cards created");
 
 	// Génération d'un mélange avec l'algorithme de Fisher-Yates
 	for (int card_index = NB_CARD-1; card_index > 0; card_index--) {
@@ -60,57 +55,76 @@ int main() {
 		current_player = get_player(gameboard, card_index%2, (card_index/2)%2); // comptage binaire jusqu'à 4 pour distribuer les cartes
 		add_card_to_hand(current_player, deck[card_index]);
 	}
-	display_message("Cards distiributed");
+
 	free(deck);
 
 
 	// Boucle de jeu
-
 	for (int round = 0; round < NB_ROUND; round++) {
 		display_board(gameboard);
 
 		// Initialisation des points des équipes
-
+		points[NB_TEAM] = -1;
 		for (int team_index = 0; team_index < NB_TEAM; team_index++) {
 			points[team_index] = 0;
 		}
-		points[NB_TEAM] = -1;
 
 		// Premier pari des player
-
-		display_message("Paris: Victoire:>0, Défaite:<0");
 		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
+			display_message("Bets: Victoire:>0, Défaite:<0.");
+			display_message("A bet greater than available tokens is an All-in.");
+
 			current_player = get_player_by_id(player_index);
 			bet = ask_gamble(current_player);
-			
+			tokens = get_tokens(current_player); 
+
 			while (bet == 0) {
 				display_message("Invalid bet! You can only bet >0 for \"Victoire\" or <0 for \" Défaite\"!");
+				display_message("A bet greater than available tokens is an All-in.");
 				bet = ask_gamble(current_player);
 			}
 
+			if (tokens != 0) {
+				if (bet > tokens) bet = tokens;
+				if (bet < -tokens) bet = -tokens;
+			} else { // if player has no more tokens
+				if (bet > 0) bet = 1;
+				if (bet < 0) bet = -1;
+			}
+			
 			set_slate(current_player, bet);
 		}
 
 		// Affichage des paris
-
 		display_board(gameboard);
 
 		// Deuxième pari des player
-
 		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
+			display_message("Bets: Victoire:>0, Défaite:<0.");
+			display_message("A bet greater than available tokens is an All-in.");
+
 			current_player = get_player_by_id(player_index);
 			bet = ask_gamble(current_player);
+			tokens = get_tokens(current_player); 
 			
 			while (bet == 0) {
 				display_message("Invalid bet! You can only bet >0 for \"Victoire\" or <0 for \" Défaite\"!");
+				display_message("A bet greater than available tokens is an All-in.");
 				bet = ask_gamble(current_player);
 			}
 
+			if (tokens != 0) {
+				if (bet > tokens) bet = tokens;
+				if (bet < -tokens) bet = -tokens;
+			} else { // if player has no more tokens
+				if (bet > 0) bet = 1;
+				if (bet < 0) bet = -1;
+			}
+			
 			set_slate(current_player, bet);
 		}
 		
 		// Placement des cartes
-
 		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
 			current_player = get_player_by_id(player_index);
 			nb_cards = ask_number_of_played_cards(current_player);
@@ -127,10 +141,10 @@ int main() {
 			}
 		}
 
+		// Affichage des cartes jouées
 		display_board(gameboard);
 
 		// Compte des points des cartes jouées et comparaison
-
 		for (int team_index = 0; team_index < NB_TEAM; team_index++) {
 			for (int player_index = 0; player_index < NB_PLAYER_IN_TEAM; player_index++) {
 				current_player = get_player(gameboard, team_index, player_index);
@@ -146,33 +160,50 @@ int main() {
 
 			if (points[NB_TEAM] == points[team_index]) { // tie
 				best_team = -1;
-			}
-			else if (points[NB_TEAM] < points[team_index]) {
+			} else if (points[NB_TEAM] < points[team_index]) {
 				best_team = team_index;
 				points[NB_TEAM] = points[team_index];
 			}
 		}
 
 		// Scores des équipes
+		if (best_team != -1) { // there is a winning team
+			for (int team_index = 0; team_index < NB_TEAM; team_index++) {
+				for (int player_index = 0; player_index < NB_PLAYER_IN_TEAM; player_index++) {
+					current_player = get_player(gameboard, team_index, player_index);
+					bet = get_slate(current_player);
+					tokens = get_tokens(current_player);
 
-		if (best_team != -1) { // no points given in case of a tie
-			for (int player_index = 0; player_index < (NB_TEAM*NB_PLAYER_IN_TEAM); player_index++) {
-				current_player = get_player(gameboard, player_index%2, (player_index/2)%2); // comptage binaire jusqu'à 4 pour itérer sur les player
-				bet = get_slate(current_player);
-
-				if (bet == -1) { // Défaite
-					for (int team_index = 0; team_index < NB_TEAM; team_index++) {
-						if (team_index != best_team) {
-							score = get_score_of_team(gameboard, team_index) + 1;
-							set_score_of_team(gameboard, team_index, score);
-						}
+					if (tokens != 0) {
+						if (bet > 0) set_tokens(current_player, (best_team == team_index ? tokens + bet : tokens - bet));
+						if (bet < 0) set_tokens(current_player, (best_team != team_index ? tokens - bet : tokens + bet));
+					} else {
+						if (bet > 0) set_tokens(current_player, (best_team == team_index) * bet);
+						if (bet < 0) set_tokens(current_player, (best_team != team_index) * -bet);
 					}
-				}
-				else { // Victoire
-					score = get_score_of_team(gameboard, best_team) + 1;
-					set_score_of_team(gameboard, best_team, score);
+
+					// Resetting the player's bet
+					set_slate(current_player, 0);
 				}
 			}
+		} else {
+			// Resetting the players' bet
+			for (int player_index = 0; player_index < NB_TEAM*NB_PLAYER_IN_TEAM; player_index++) {
+				current_player = get_player_by_id(player_index);
+				set_slate(current_player, 0);
+			} 
+		}
+
+		// Updating the score of the team
+		for(int team_index = 0; team_index < NB_TEAM; team_index++) {
+			tokens = 0;
+
+			for (int player_index = 0; player_index < NB_PLAYER_IN_TEAM; player_index++) {
+				current_player = get_player(gameboard, team_index, player_index);
+				tokens += get_tokens(current_player);
+			}
+
+			set_score_of_team(gameboard, team_index, tokens);
 		}
 	}
 	
@@ -180,17 +211,17 @@ int main() {
 
 	// Libération de la mémoire
 
-	for (int card_index = 0; card_index < NB_CARD; card_index++) {
-		current_card = get_card_by_id(card_index);
-		free_card(current_card);
-	}
+	free_board(gameboard);
 
 	for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
 		current_player = get_player_by_id(player_index);
 		free_player(current_player);
 	}
 
-	free_board(gameboard);
+	for (int card_index = 0; card_index < NB_CARD; card_index++) {
+		current_card = get_card_by_id(card_index);
+		free_card(current_card);
+	}
 
 	return 0;
 }
