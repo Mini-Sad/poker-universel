@@ -44,4 +44,6 @@ void display_end_game(board gameboard);
  */
 void display_message(char *str);
 
+bet_color ask_bet_color(void);
+
 #endif // __INTERFACE_H

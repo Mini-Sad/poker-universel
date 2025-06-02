@@ -54,6 +54,6 @@ void set_value(card gamecard, int value);
 
 color get_card_color(card gamecard);
 
-void set_card_color(card gamecard,color couleur);
+void set_card_color(card gamecard,color col);
 
 #endif // __CARD_H

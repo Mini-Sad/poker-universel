@@ -8,6 +8,12 @@
  */
 typedef struct player* player;
 
+typedef enum {
+    BET_RED,
+    BET_BLACK,
+    BET_MULTICOLOR} 
+    bet_color;
+
 /**
  * @brief Creates a new player.
  * @return A new player instance.
@@ -119,5 +125,9 @@ int get_tokens(player);
  * @param jetons the amount of tokens to set
  */
 void set_tokens(player, int);
+
+void set_bet_color(player joueuse,bet_color color);
+
+bet_color get_bet_color(player joueuse);
 
 #endif // PLAYER_H
