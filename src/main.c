@@ -116,7 +116,7 @@ int main() {
 
 			while (bet == 0) {
 				display_message("Invalid bet! You can only bet >0 for \"Victoire\" or <0 for \" Défaite\"!");
-				display_message("A bet greater than available tokens is an All-in.");
+				display_message("A bet greater than available tokens is an Al-in.");
 				bet = ask_gamble(current_player);
 			}
 
