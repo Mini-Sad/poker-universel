@@ -72,7 +72,7 @@ int ask_player(player joueuse, char *msg) {
         if (!fgets(buffer, sizeof(buffer), stdin)) { // in case fgets fails, clear the input buffer and prompt again
             clear_input_buffer();
             clear_terminal();
-            printf("[SYSTEM]: Error or EOF detetected.\n");
+            printf("[SYSTEM]: Error o EOF detected.\n");
             continue;
 
         }
