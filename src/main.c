@@ -6,7 +6,7 @@
 #include <time.h>
 
 #define NB_TEAM 2
-#define NB_PLAYER_IN_TEAM 1
+#define NB_PLAYER_IN_TEAM 2
 #define NB_CARD 20
 #define NB_ROUND 3
 
@@ -71,12 +71,12 @@ int main() {
 
 		// Premier pari des player
 		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
+			current_player = get_player_by_id(player_index);
+			tokens = get_tokens(current_player);
+			
 			display_message("Bets: Victoire:>0, Défaite:<0.");
 			display_message("A bet greater than available tokens is an All-in.");
-
-			current_player = get_player_by_id(player_index);
 			bet = ask_gamble(current_player);
-			tokens = get_tokens(current_player); 
 
 			while (bet == 0) {
 				display_message("Invalid bet! You can only bet >0 for \"Victoire\" or <0 for \" Défaite\"!");
@@ -84,13 +84,13 @@ int main() {
 				bet = ask_gamble(current_player);
 			}
 
-			if (tokens != 0) {
-				if (bet > tokens) bet = tokens;
-				if (bet < -tokens) bet = -tokens;
-			} else { // if player has no more tokens
-				if (bet > 0) bet = 1;
-				if (bet < 0) bet = -1;
-			}
+			// All-in mechanic
+			if (bet > tokens) bet = tokens == 0 ? 1 : tokens;
+			if (bet < -tokens) bet = tokens == 0 ? -1 : -tokens;
+			
+			// Temporary loss of tokens
+			if (bet > 0) set_tokens(current_player, tokens == 0 ? 0 : tokens - bet);
+			if (bet < 0) set_tokens(current_player, tokens == 0 ? 0 : tokens + bet);
 			
 			set_slate(current_player, bet);
 		}
@@ -100,26 +100,31 @@ int main() {
 
 		// Deuxième pari des player
 		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
-			display_message("Bets: Victoire:>0, Défaite:<0.");
-			display_message("A bet greater than available tokens is an All-in.");
-
 			current_player = get_player_by_id(player_index);
-			bet = ask_gamble(current_player);
 			tokens = get_tokens(current_player); 
 			
+			// Recovering the amount bet from the first gamble
+			bet = get_slate(current_player);
+			tokens = bet > 0 ? tokens + bet : tokens - bet;
+			set_tokens(current_player, tokens);
+
+			display_message("Bets: Victoire:>0, Défaite:<0.");
+			display_message("A bet greater than available tokens is an All-in.");
+			bet = ask_gamble(current_player);
+
 			while (bet == 0) {
 				display_message("Invalid bet! You can only bet >0 for \"Victoire\" or <0 for \" Défaite\"!");
 				display_message("A bet greater than available tokens is an All-in.");
 				bet = ask_gamble(current_player);
 			}
 
-			if (tokens != 0) {
-				if (bet > tokens) bet = tokens;
-				if (bet < -tokens) bet = -tokens;
-			} else { // if player has no more tokens
-				if (bet > 0) bet = 1;
-				if (bet < 0) bet = -1;
-			}
+			// All-in mechanic
+			if (bet > tokens) bet = tokens == 0 ? 1 : tokens;
+			if (bet < -tokens) bet = tokens == 0 ? -1 : -tokens;
+			
+			// Temporary loss of tokens
+			if (bet > 0) set_tokens(current_player, tokens == 0 ? 0 : tokens - bet);
+			if (bet < 0) set_tokens(current_player, tokens == 0 ? 0 : tokens + bet);
 			
 			set_slate(current_player, bet);
 		}
@@ -167,31 +172,19 @@ int main() {
 		}
 
 		// Scores des équipes
-		if (best_team != -1) { // there is a winning team
-			for (int team_index = 0; team_index < NB_TEAM; team_index++) {
-				for (int player_index = 0; player_index < NB_PLAYER_IN_TEAM; player_index++) {
-					current_player = get_player(gameboard, team_index, player_index);
-					bet = get_slate(current_player);
-					tokens = get_tokens(current_player);
+		for (int team_index = 0; team_index < NB_TEAM; team_index++) {
+			for (int player_index = 0; player_index < NB_PLAYER_IN_TEAM; player_index++) {
+				current_player = get_player(gameboard, team_index, player_index);
+				bet = get_slate(current_player);
+				tokens = get_tokens(current_player);
 
-					if (tokens != 0) {
-						if (bet > 0) set_tokens(current_player, (best_team == team_index ? tokens + bet : tokens - bet));
-						if (bet < 0) set_tokens(current_player, (best_team != team_index ? tokens - bet : tokens + bet));
-					} else {
-						if (bet > 0) set_tokens(current_player, (best_team == team_index) * bet);
-						if (bet < 0) set_tokens(current_player, (best_team != team_index) * -bet);
-					}
+				if (bet > 0 && team_index == best_team) tokens += 2*bet;
+				if (bet < 0 && team_index != best_team) tokens -= 2*bet;
+				set_tokens(current_player, tokens);
 
-					// Resetting the player's bet
-					set_slate(current_player, 0);
-				}
-			}
-		} else {
-			// Resetting the players' bet
-			for (int player_index = 0; player_index < NB_TEAM*NB_PLAYER_IN_TEAM; player_index++) {
-				current_player = get_player_by_id(player_index);
+				// Resetting the player's bet
 				set_slate(current_player, 0);
-			} 
+			}
 		}
 
 		// Updating the score of the team
