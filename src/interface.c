@@ -129,3 +129,17 @@ void display_end_game(board gameboard) {
 void display_message(char* msg) {
     printf("\n📢 %s\n", msg);
 }
+
+bet_color ask_bet_color(void) {
+    int choix;
+    printf("\n🎨 Sur quelle couleur voulez-vous parier ?\n");
+    printf("   [0] Rouge\n");
+    printf("   [1] Noir\n");
+    printf("   [2] Multicolore\n");
+    printf("Votre choix : ");
+    while (scanf("%d", &choix) != 1 || choix < 0 || choix > 2) {
+        printf("Choix invalide. Entrez 0 (Rouge), 1 (Noir) ou 2 (Multicolore) : ");
+        while (getchar() != '\n');
+    }
+    return (bet_color)choix;
+}

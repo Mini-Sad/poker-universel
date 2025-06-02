@@ -88,6 +88,8 @@ int main() {
 			}
 
 			set_slate(current_player, bet);
+			bet_color couleur= ask_bet_color();
+			set_bet_color(current_player, couleur);
 		}
 
 		// Affichage des paris
@@ -116,8 +118,10 @@ int main() {
 			}
 
 			set_slate(current_player, bet);
+			bet_color couleur = ask_bet_color();
+			set_bet_color(current_player, couleur);
 		}
-		
+
 		// Placement des cartes
 
 		for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
@@ -139,13 +143,19 @@ int main() {
 		// Compte des points des cartes jouées et comparaison
 
 		for (int team_index = 0; team_index < NB_TEAM; team_index++) {
+			int score=0;
+			player p=get_player(gameboard, team_index, 0);
+			bet_color couleur = get_bet_color(p);
 			for (int player_index = 0; player_index < NB_PLAYER_IN_TEAM; player_index++) {
 				current_player = get_player(gameboard, team_index, player_index);
 				nb_cards = get_number_of_played_cards(current_player);
 
 				for (int card_index = 0; card_index < nb_cards; card_index++) {
 					current_card = get_played_card(current_player, 0); // index are reajusted when a card is removed
-					points[team_index] += get_value(current_card);
+					color col = get_card_color(current_card);
+                    if (couleur == BET_MULTICOLOR ||(couleur == BET_RED && col == RED) ||(couleur == BET_BLACK && col == BLACK)) {
+                points[team_index] += get_value(current_card);
+            }
 					remove_played_card(current_player, current_card);
 					add_out_of_game_card(gameboard, current_card);
 				}
