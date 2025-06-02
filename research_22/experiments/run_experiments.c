@@ -144,6 +144,7 @@ GameResult simulate_game(int nb_rounds) {
             card curr_card = get_card_in_hand(antimirroir_player, antimirroir_card_index);
             remove_card_from_hand(antimirroir_player, curr_card);
             play_card(antimirroir_player, curr_card);
+            antimirroir_card_count++;
             printf("anti card: %d, %d\n", get_card_id(curr_card), get_value(curr_card));
         }
 
@@ -338,6 +339,7 @@ GameResult simulate_game_2(int nb_rounds) {
                 card curr_card = get_card_in_hand(antimirroir_players[i], card_index);
                 remove_card_from_hand(antimirroir_players[i], curr_card);
                 play_card(antimirroir_players[i], curr_card);
+                antimirroir_card_count++;
                 printf("antimirroir card %d: %d, value: %d\n", i + 1, get_card_id(curr_card), get_value(curr_card));
             }
 
@@ -416,7 +418,7 @@ GameResult simulate_game_2(int nb_rounds) {
 }
 
 
-// a third simulation function (simulate_game_3(int nb_rounds)) for Experiment 3 with 2 players per team but the deck is now filled with cards of value 1,2,3,4,5
+// a third simulation function for Experiment 3 with 2 players per team but the deck is now filled with cards of value 1,2,3,4,5
 GameResult simulate_game_3(int nb_rounds) {
     // --- Initialize the game board and teams ---
     board gameboard = create_board();
@@ -555,6 +557,7 @@ GameResult simulate_game_3(int nb_rounds) {
                 card curr_card = get_card_in_hand(antimirroir_players[i], card_index);
                 remove_card_from_hand(antimirroir_players[i], curr_card);
                 play_card(antimirroir_players[i], curr_card);
+                antimirroir_card_count++;
                 printf("antimirroir card %d: %d, value: %d\n", i + 1, get_card_id(curr_card), get_value(curr_card));
             }
 
@@ -652,7 +655,7 @@ int main() {
     for (int rounds = 3; rounds <= 20; rounds++) {
         for (int run = 0; run < NB_RUNS; run++) {
             GameResult res = simulate_game(rounds); // Simulate one game
-            fprintf(fp, "%6d, %3d, %15d, %14d, %26.2f, %25.2f, %12d\n",
+            fprintf(fp, "%6d, %3d, %15d, %14d, %25.2f, %24.2f, %12d\n",
                     rounds, run, res.antimirroir_win, res.aggressive_win,
                     res.antimirroir_time_ms, res.aggressive_time_ms, res.cards_played_by_antimirroir);
         }
@@ -679,7 +682,7 @@ int main() {
     for (int rounds = 3; rounds <= 20; rounds++) {
         for (int run = 0; run < NB_RUNS; run++) {
             GameResult res = simulate_game_2(rounds); // Simulate one game
-            fprintf(fp2, "%6d, %3d, %15d, %14d, %26.2f, %25.2f, %12d\n",
+            fprintf(fp2, "%6d, %3d, %15d, %14d, %25.2f, %24.2f, %12d\n",
                     rounds, run, res.antimirroir_win, res.aggressive_win,
                     res.antimirroir_time_ms, res.aggressive_time_ms, res.cards_played_by_antimirroir);
         }
@@ -705,7 +708,7 @@ int main() {
     for (int rounds = 3; rounds <= 20; rounds++) {
         for (int run = 0; run < NB_RUNS; run++) {
             GameResult res = simulate_game_3(rounds); // Simulate one game
-            fprintf(fp3, "%6d, %3d, %15d, %14d, %26.2f, %25.2f, %12d\n",
+            fprintf(fp3, "%6d, %3d, %15d, %14d, %25.2f, %24.2f, %12d\n",
                     rounds, run, res.antimirroir_win, res.aggressive_win,
                     res.antimirroir_time_ms, res.aggressive_time_ms, res.cards_played_by_antimirroir);
         }
