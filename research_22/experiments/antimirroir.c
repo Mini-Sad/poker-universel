@@ -36,8 +36,10 @@ int antimirroir(board gameboard, int mode, player joueuse, int opponent_team) {
         // Récuperation des paris adversaires
         int player_count = get_number_of_players_in_team(gameboard, opponent_team);
         int bet = get_slate(get_player(gameboard, opponent_team, 0));
+
         for (int player_index = 1; player_index < player_count; player_index++) {
-            if (get_slate(get_player(gameboard, opponent_team, player_index)) == bet) return random_bet();
+            // pari du joueur suivant est différent, pari aléatoire
+            if (get_slate(get_player(gameboard, opponent_team, player_index)) != bet) return random_bet();
         }
 
         if (bet == 1) return -1; // toutes les joueuses parient "Victoire"
