@@ -11,6 +11,7 @@ struct player {
     card* main;       // tableau contenant les cartes en main
     card* jouees;     // tableau contenant les cartes jouées
     int jetons;       // nombre de jetons disponible
+    bet_color couleur_pari; // couleur du pari
 };
 
 static int suivant=0; 
@@ -28,6 +29,7 @@ player create_player(void){
     nouveau->main=NULL;      // Initialisation du tableau de carte en main
     nouveau->jouees=NULL;    // Initialisation du tableau des cartes jouées
     nouveau->jetons = 20;    // Valeur initiale de jetons
+
 
     liste_joueurs=realloc(liste_joueurs,(nombre + 1)*sizeof(player*));//Réallouer de la mémoire pour le tableau
     liste_joueurs[nombre]=nouveau;//Ajouter le nouveau joueur à la liste
@@ -196,3 +198,18 @@ void set_tokens(player joueuse, int value) {
     if (joueuse == NULL) return;
     joueuse->jetons = value;
 }
+
+bet_color get_bet_color(player joueuse) {
+    if (joueuse == NULL){
+        return BET_MULTICOLOR;
+    } 
+    return joueuse->couleur_pari; 
+}
+
+void set_bet_color(player joueuse, bet_color couleur) {
+    if (joueuse == NULL) {
+        return;
+    }
+    joueuse->couleur_pari = couleur;
+}
+

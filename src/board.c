@@ -215,3 +215,4 @@ void remove_out_of_game_card(board plateau, card carte) {
         }
     }
 }
+

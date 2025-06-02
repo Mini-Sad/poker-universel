@@ -5,6 +5,7 @@
 struct card{
     int valeur;//valeur de la carte
     int id; //identifiant de la carte
+    color couleur;
 };
 
 static int suivant=0;
@@ -18,6 +19,7 @@ card create_card(){
     }
     nouveau->valeur=0; //carte sans valeur
     nouveau->id=suivant++; //identifiant unique
+    nouveau->couleur = RED;
     tableau=realloc(tableau,(nombre + 1)*sizeof(card));
     tableau[nombre]=nouveau;
     nombre++;
@@ -79,4 +81,18 @@ void set_value(card gamecard, int value){
         return ;
     }
     gamecard->valeur=value; //remplace la valeur inscrite sur la carte par la valeur donnée en entrée.
+}
+
+color get_card_color(card gamecard){
+    if (gamecard==NULL){
+        return RED;
+    }
+    return gamecard->couleur; //retourne  la couleur de la carte.
+}
+
+void set_card_color(card gamecard,color col){
+    if (gamecard==NULL){
+        return ;
+    }
+    gamecard->couleur=col;
 }
