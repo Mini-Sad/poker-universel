@@ -56,14 +56,13 @@ int main() {
     }
   }
 
-  	/* Mélange retirer pour la consistance des tests */
-	// // Génération d'un mélange avec l'algorithme de Fisher-Yates
-	// for (int card_index = NB_CARD-1; card_index > 0; card_index--) {
-	// 	int swap_index = rand()%card_index;
-	// 	current_card = deck[card_index];
-	// 	deck[card_index] = deck[swap_index];
-	// 	deck[swap_index] = current_card;
-	// }
+	// Génération d'un mélange avec l'algorithme de Fisher-Yates
+	for (int card_index = NB_CARD-1; card_index > 0; card_index--) {
+		int swap_index = rand()%card_index;
+		current_card = deck[card_index];
+		deck[card_index] = deck[swap_index];
+		deck[swap_index] = current_card;
+	}
 
 	// Distribution des cartes
 	for (int card_index = 0; card_index < NB_CARD; card_index++) {
@@ -75,7 +74,7 @@ int main() {
 
 
 	// Boucle de jeu
-	// for (int round = 0; round < NB_ROUND; round++) {
+	for (int round = 0; round < NB_ROUND; round++) {
 		display_board(gameboard);
 
 		// Initialisation des points des équipes
@@ -113,8 +112,6 @@ int main() {
 		}
 
 		// Affichage des paris
-
-		/* NE S'AFFICHE PAS */
 		display_board(gameboard);
 
 		// Deuxième pari des player
@@ -216,32 +213,32 @@ int main() {
 
 
         for (int player_index = 0; player_index < NB_PLAYER_IN_TEAM * NB_TEAM; player_index++) {
-		current_player = get_player_by_id(player_index);
-		int team = player_index / NB_PLAYER_IN_TEAM;
-		bet_color couleur = get_bet_color(current_player);
+			current_player = get_player_by_id(player_index);
+			int team = player_index / NB_PLAYER_IN_TEAM;
+			bet_color couleur = get_bet_color(current_player);
 
-		int my_points = 0, other_points = 0;
-		if (couleur == BET_RED) {
-			my_points = points_red[team];
-			other_points = points_red[1-team];
-		} else if (couleur == BET_BLACK) {
-			my_points = points_black[team];
-			other_points = points_black[1-team];
-		} else { // multicolore
-			my_points = points_multi[team];
-			other_points = points_multi[1-team];
-		}
+			int my_points = 0, other_points = 0;
+			if (couleur == BET_RED) {
+				my_points = points_red[team];
+				other_points = points_red[1-team];
+			} else if (couleur == BET_BLACK) {
+				my_points = points_black[team];
+				other_points = points_black[1-team];
+			} else { // multicolore
+				my_points = points_multi[team];
+				other_points = points_multi[1-team];
+			}
 
-		int victoire = (my_points > other_points) ? 1 : (my_points < other_points ? -1 : 0);
+			int victoire = (my_points > other_points) ? 1 : (my_points < other_points ? -1 : 0);
 
-		bet = get_slate(current_player);
-		tokens = get_tokens(current_player);
+			bet = get_slate(current_player);
+			tokens = get_tokens(current_player);
 
-		if (bet > 0 && victoire == 1) tokens += 2*bet;
-		if (bet < 0 && victoire == -1) tokens -= 2*bet;
-		set_tokens(current_player, tokens);
+			if (bet > 0 && victoire == 1) tokens += 2*bet;
+			if (bet < 0 && victoire == -1) tokens -= 2*bet;
+			set_tokens(current_player, tokens);
 
-		set_slate(current_player, 0);
+			set_slate(current_player, 0);
 		}
 
 		// Updating the score of the team
@@ -255,7 +252,7 @@ int main() {
 
 			set_score_of_team(gameboard, team_index, tokens);
 		}
-	// }
+	}
 	
 	display_end_game(gameboard);
 
