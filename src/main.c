@@ -21,7 +21,6 @@ int main() {
 	// Déclaration des variables
 	board gameboard = create_board();
 	card *deck = malloc(NB_CARD * sizeof(card));
-	player *players = malloc(NB_TEAM * NB_PLAYER_IN_TEAM * sizeof(player));
 	int *points = malloc((NB_TEAM+1) * sizeof(int)); // points stores the maximum points at index NB_TEAM
 
 	card current_card; // to handle a card
@@ -36,8 +35,8 @@ int main() {
 	}
 
 	for (int player_index = 0; player_index < (NB_PLAYER_IN_TEAM*NB_TEAM); player_index++) {
-		players[player_index] = create_player();
-		add_player_to_team(gameboard, player_index%2, players[player_index]); // les joueuses avec i pair sont ensemble
+		current_player = create_player();
+		add_player_to_team(gameboard, player_index%2, current_player); // les joueuses avec i pair sont ensemble
 	}
 
 	// Initialisation des cartes
