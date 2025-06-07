@@ -216,3 +216,19 @@ void remove_out_of_game_card(board plateau, card carte) {
     }
 }
 
+// E.4
+void apply_special_effect(board b, card special, player user) {
+    if (!is_special(special)) return;
+
+    switch (get_special_effect(special)) {
+        case LAURENCE_BOURARD:
+            invert_all_bets(b);
+            break;
+        case MATHILDE_MOUGEOT:
+            double_all_bet_rewards(b);
+            break;
+        // will Implement a few more sooner
+        default:
+            break;
+    }
+}

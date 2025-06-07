@@ -13,6 +13,82 @@ typedef enum{
 }color;
 
 /**
+ * E.4 Cards can be of two types: normal or special. 
+ */
+typedef enum {
+    CARD_NORMAL,
+    CARD_SPECIAL
+} card_type;
+
+
+/**
+ * E.4 Special cards are identified by an ID.
+ */
+typedef enum {
+    NONE = 0,
+    THUY_VO,
+    DAVID_ROUSSEL,
+    ABASS_SAGNA,
+    RENAUD_RIOBOO,
+    KEVIN_GOILARD,
+    LAURENCE_BOURARD,
+    ANNE_LAURE_LIGOZAT,
+    VINCENT_FAGNON,
+    VALENTIN_HONORE,
+    FETIA_BANNOUR,
+    CHRISTOPHE_MOUILLERON,
+    DJIBRIL_DEMBELE,
+    LUCIENNE_PACAVE,
+    LAWANDA_GAYDU,
+    MATHILDE_MOUGEOT,
+    DIMITRI_WATEL,
+    CYRIL_BENEZET,
+    MARIE_SZAFRANSKI,
+    NUM_SPECIAL_CARDS
+} special_effect;
+
+/**
+ * E.4
+ * \brief Create a new card
+ * \param id The ID of the special card, or NONE for a normal card
+ * \return The created card
+ */
+card create_special_card(special_effect id);
+
+/**
+ * E.4
+ * \brief Check if a card is special
+ * \param c The card to check
+ * \return 1 if the card is special, 0 otherwise
+ */
+int is_special(card c); 
+
+/**
+ * E.4
+ * \brief Get the special effect of a card
+ * \param c The card to check
+ * \return The special effect of the card, or NONE if it is not special
+ */
+special_effect get_special_effect(card c); 
+
+/**
+ * E.4
+ * \brief Get the name of a special card
+ * \param c The card to check
+ * \return The name of the special card, or NULL if it is not special
+ */
+const char* get_special_name(card c);  
+
+/**
+ * E.4
+ * \brief Get the description of a special card
+ * \param c The card to check
+ * \return The description of the special card, or NULL if it is not special
+ */
+const char* get_special_description(card c); 
+
+
+/**
  * \brief Allocate memory for a new card
  * \return The allocated card
  */

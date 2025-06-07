@@ -98,6 +98,15 @@ card get_out_of_game_card(board plateau,int card_index);
 //@return nothing
 void remove_out_of_game_card(board plateau,card carte);
 
+/** 
+ * \brief E.4 Apply the effect of a special card
+ * \param b The game board
+ * \param special The special card to apply
+ * \param user The player who is applying the special effect
+ */
+
+void apply_special_effect(board b, card special, player user);
+
 
 
 #endif
